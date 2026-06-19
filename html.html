@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Encyclopedia | The Complete Beginner Guide</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --code-bg: #1e1e1e;
+            --nav-bg: #0a0f1f;
+            --hero-start: #0c1a2a;
+            --hero-end: #030712;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light-bg);
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        /* --- Horizontal spacing fix: only 10px gap on left/right edges --- */
+        .container {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        /* reduce horizontal padding inside doc sections */
+        .doc-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 10px 15px -3px rgba(0,0,0,0.03);
+        }
+
+        @media (max-width: 768px) {
+            .doc-section {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        .chapter-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Professional Code Windows --- */
+        .code-window {
+            background: var(--code-bg);
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .code-header {
+            background: #2d2d2d;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mac-dots span {
+            height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 5px;
+        }
+        pre { 
+            margin: 0; padding: 20px; color: #e2e8f0; 
+            font-family: 'Fira Code', monospace; font-size: 0.9rem; 
+        }
+
+        .inline-code-snip {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+
+        /* --- Live Demos --- */
+        .demo-area {
+            border: 2px solid #f1f5f9;
+            border-radius: 12px;
+            padding: 2rem;
+            background: #fff;
+            position: relative;
+        }
+        .demo-area::after {
+            content: "LIVE PREVIEW";
+            position: absolute;
+            top: -10px; right: 20px;
+            background: #e2e8f0;
+            font-size: 0.6rem; font-weight: 900;
+            padding: 2px 8px; border-radius: 4px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        /* Syntax Highlighting */
+        .t-tag { color: #7dd3fc; }
+        .t-attr { color: #fbbf24; }
+        .t-val { color: #34d399; }
+        .t-comm { color: #64748b; font-style: italic; }
+
+        .btn-copy {
+            background: transparent; border: 1px solid #4b5563; color: #94a3b8;
+            font-size: 0.7rem; padding: 2px 10px; border-radius: 4px; transition: 0.3s;
+        }
+        .btn-copy:hover { border-color: var(--primary); color: white; }
+
+        /* Smooth scroll padding */
+        section { scroll-margin-top: 100px; }
+
+        .extra-desc {
+            margin-top: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- Updated Navbar & Hero Colors --- */
+        .navbar {
+            background: rgba(10, 15, 31, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 1rem 0;
+        }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .nav-link { 
+            font-weight: 500; 
+            color: #cbd5e1 !important; 
+            margin: 0 10px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: var(--primary) !important; 
+            text-shadow: 0 0 6px rgba(14,165,233,0.3);
+        }
+
+        .hero {
+            background: radial-gradient(circle at 80% 20%, #14283c, #050a14);
+            padding: 100px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-tag {
+            background: rgba(14, 165, 233, 0.25);
+            color: #7dd3fc;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Quiz styling */
+        .quiz-container {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 2px solid #e2e8f0;
+        }
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 12px;
+        }
+        .quiz-option {
+            margin-left: 1rem;
+            display: block;
+            cursor: pointer;
+        }
+        .quiz-feedback {
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAVBAR with updated links and active class on CSS -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand text-white" href="./index.html"><i class="fas fa-code text-info me-2"></i>Rojla.dev</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fas fa-home me-1"></i>Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./html.html"><i class="fab fa-html5 me-1"></i>HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="./Css.html"><i class="fab fa-css3-alt me-1"></i>CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="./javascript.html"><i class="fab fa-js me-1"></i>JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="./Bootstrap.html"><i class="fab fa-bootstrap me-1"></i>Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="./fullstack.html"><i class="fas fa-cubes me-1"></i>Full Stack</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION with working buttons -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="hero-tag">Beginner to Pro 2025</span>
+                <h1 class="hero-title">Build the Web<br>with HTML5.</h1>
+                <p class="lead text-white-50 mb-5">Master the structure of the internet. We've broken down 70+ concepts into 17 easy-to-digest chapters with live code demos.</p>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="code-window mb-0">
+                    <div class="code-header">
+                        <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                        <small class="text-muted">index.html</small>
+                    </div>
+                    <pre><code><span class="t-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="t-tag">&lt;html&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Hello World<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Welcome to the web!<span class="t-tag">&lt;/p&gt;</span>
+  <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container mt-5">
+    <div class="main-container">
+
+        <!-- 01. INTRO -->
+        <section id="section1" class="doc-section">
+            <span class="chapter-badge">Chapter 01</span>
+            <h2 class="fw-bold">What is HTML?</h2>
+            <p class="mt-3">HTML (HyperText Markup Language) is the most basic building block of the Web. It defines the meaning and structure of web content. It's not a programming language, but a <strong>markup language</strong> that uses tags to annotate text, images, and other content for display in a Web browser.</p>
+            <div class="info-box">
+                <strong>Why learn it?</strong> Every single website, from Google to Facebook, is built on a foundation of HTML. Without it, the web would be plain text.
+            </div>
+            <p class="extra-desc">✨ HTML tags usually come in pairs: an opening tag like <code>&lt;p&gt;</code> and a closing tag <code>&lt;/p&gt;</code>. The content lives between them. Browsers interpret these tags to create headings, paragraphs, links, forms, and rich media.</p>
+            <div class="code-window">
+                <div class="code-header"><div class="mac-dots"><span></span><span></span><span></span></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="t-tag">&lt;html&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>My First Page<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Welcome to HTML<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>This is a paragraph.<span class="t-tag">&lt;/p&gt;</span>
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 02. STRUCTURE -->
+        <section id="section2" class="doc-section">
+            <span class="chapter-badge">Chapter 02</span>
+            <h2 class="fw-bold">The Standard Skeleton</h2>
+            <p>Every HTML file must follow this exact document structure to be rendered correctly by browsers.</p>
+            <p class="extra-desc">📄 The <code>&lt;!DOCTYPE html&gt;</code> declaration ensures the browser uses modern standards mode. The <code>&lt;head&gt;</code> holds metadata, and everything visible goes inside the <code>&lt;body&gt;</code>.</p>
+            <div class="code-window">
+                <div class="code-header"><div class="mac-dots"><span></span><span></span><span></span></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang</span>=<span class="t-val">"en"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset</span>=<span class="t-val">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Page Title<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+    <span class="t-comm">&lt;!-- Content goes here --&gt;</span>
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 03. TEXT -->
+        <section id="section3" class="doc-section">
+            <span class="chapter-badge">Chapter 03</span>
+            <h2 class="fw-bold">Text & Headings</h2>
+            <p>HTML offers 6 levels of headings (<code>h1</code> to <code>h6</code>) to create a content hierarchy.</p>
+            <p class="extra-desc">🔠 Headings improve SEO and accessibility: <code>&lt;h1&gt;</code> is the most important (usually one per page), while <code>&lt;h6&gt;</code> is the least. Use <code>&lt;strong&gt;</code> for bold meaning and <code>&lt;em&gt;</code> for italics.</p>
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6">
+                    <pre class="bg-dark p-3 rounded"><code><span class="t-tag">&lt;h1&gt;</span>Main Title<span class="t-tag">&lt;/h1&gt;</span>
+<span class="t-tag">&lt;h2&gt;</span>Subheading<span class="t-tag">&lt;/h2&gt;</span>
+<span class="t-tag">&lt;p&gt;</span>This is a <span class="t-tag">&lt;strong&gt;</span>bold<span class="t-tag">&lt;/strong&gt;</span> word and <span class="t-tag">&lt;em&gt;</span>italic<span class="t-tag">&lt;/em&gt;</span>.<span class="t-tag">&lt;/p&gt;</span></code></pre>
+                </div>
+                <div class="col-md-6">
+                    <div class="demo-area">
+                        <h1 class="h3">Main Title</h1>
+                        <h2 class="h5">Subheading</h2>
+                        <p class="mb-0">This is a <strong>bold</strong> word and <em>italic</em>.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-code-snip mt-3">
+                <span class="t-tag">&lt;h1&gt;</span> to <span class="t-tag">&lt;h6&gt;</span> for headings, <span class="t-tag">&lt;p&gt;</span> for paragraphs, <span class="t-tag">&lt;br&gt;</span> for line break.
+            </div>
+        </section>
+
+        <!-- 04. LISTS -->
+        <section id="section4" class="doc-section">
+            <span class="chapter-badge">Chapter 04</span>
+            <h2 class="fw-bold">Lists System</h2>
+            <p>Organize data using Unordered (bullets), Ordered (numbers), or Description lists.</p>
+            <p class="extra-desc">📌 Lists help structure steps, menus, and features. Nest lists by placing a new <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> inside an <code>&lt;li&gt;</code>.</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded">
+                        <h6>Ordered List</h6>
+                        <ol class="mb-0">
+                            <li>Wake up</li>
+                            <li>Code</li>
+                            <li>Repeat</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded">
+                        <h6>Unordered List</h6>
+                        <ul class="mb-0">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;ul&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span>Unordered item<span class="t-tag">&lt;/li&gt;</span>
+<span class="t-tag">&lt;/ul&gt;</span>
+<span class="t-tag">&lt;ol&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span>First step<span class="t-tag">&lt;/li&gt;</span>
+<span class="t-tag">&lt;/ol&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 05. LINKS -->
+        <section id="section5" class="doc-section">
+            <span class="chapter-badge">Chapter 05</span>
+            <h2 class="fw-bold">Hyperlinks (Anchors)</h2>
+            <p>The <code>&lt;a&gt;</code> tag allows users to navigate between pages using the <code>href</code> attribute.</p>
+            <p class="extra-desc">🔗 Use <code>target="_blank"</code> to open links in a new tab. Absolute links go to external URLs, relative links navigate within your site.</p>
+            <div class="code-window">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-val">"https://google.com"</span> <span class="t-attr">target</span>=<span class="t-val">"_blank"</span><span class="t-tag">&gt;</span>Open Google<span class="t-tag">&lt;/a&gt;</span>
+<span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-val">"about.html"</span><span class="t-tag">&gt;</span>About Us<span class="t-tag">&lt;/a&gt;</span>
+<span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-val">"#section1"</span><span class="t-tag">&gt;</span>Jump to Intro<span class="t-tag">&lt;/a&gt;</span></code></pre>
+            </div>
+            <div class="demo-area">
+                <a href="#" class="btn btn-primary btn-sm">Example Link Button</a>
+            </div>
+        </section>
+
+        <!-- 06. MEDIA -->
+        <section id="section6" class="doc-section">
+            <span class="chapter-badge">Chapter 06</span>
+            <h2 class="fw-bold">Images & Multimedia</h2>
+            <p>Embed visual content easily. Always include an <code>alt</code> attribute for accessibility.</p>
+            <p class="extra-desc">🖼️ Use <code>&lt;img&gt;</code> for images, <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> for media. The <code>controls</code> attribute adds play/pause functionality.</p>
+            <img src="https://picsum.photos/id/1/800/300" class="img-fluid rounded-4 mb-4 shadow-sm" alt="Demo landscape">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="small fw-bold">Audio Player:</p>
+                    <audio controls class="w-100"><source src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+                <div class="col-md-6">
+                    <p class="small fw-bold">Video Player:</p>
+                    <video controls class="w-100 rounded shadow-sm"><source src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+                </div>
+            </div>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;img</span> <span class="t-attr">src</span>=<span class="t-val">"photo.jpg"</span> <span class="t-attr">alt</span>=<span class="t-val">"Description"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;audio</span> <span class="t-attr">controls</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;source</span> <span class="t-attr">src</span>=<span class="t-val">"audio.mp3"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;/audio&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 07. TABLES -->
+        <section id="section7" class="doc-section">
+            <span class="chapter-badge">Chapter 07</span>
+            <h2 class="fw-bold">Data Tables</h2>
+            <p>Use <code>table</code>, <code>tr</code> (row), <code>th</code> (header), and <code>td</code> (data) to display organized information.</p>
+            <p class="extra-desc">📊 Tables are perfect for spreadsheets, timetables, and comparison charts. Add <code>border</code> and styling for readability.</p>
+            <table class="table table-bordered border-primary-subtle mt-3">
+                <thead class="table-primary">
+                    <tr><th>Plan</th><th>Price</th><th>Limit</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Free</td><td>$0</td><td>10 Projects</td></tr>
+                    <tr><td>Pro</td><td>$19</td><td>Unlimited</td></tr>
+                </tbody>
+            </table>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;table&gt;</span>
+  <span class="t-tag">&lt;tr&gt;</span><span class="t-tag">&lt;th&gt;</span>Name<span class="t-tag">&lt;/th&gt;</span><span class="t-tag">&lt;th&gt;</span>Value<span class="t-tag">&lt;/th&gt;</span><span class="t-tag">&lt;/tr&gt;</span>
+  <span class="t-tag">&lt;tr&gt;</span><span class="t-tag">&lt;td&gt;</span>Apple<span class="t-tag">&lt;/td&gt;</span><span class="t-tag">&lt;td&gt;</span>$2<span class="t-tag">&lt;/td&gt;</span><span class="t-tag">&lt;/tr&gt;</span>
+<span class="t-tag">&lt;/table&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 08. FORMS -->
+        <section id="section8" class="doc-section">
+            <span class="chapter-badge">Chapter 08</span>
+            <h2 class="fw-bold">User Input Forms</h2>
+            <p>Forms are used to collect user data. Key inputs include <code>text</code>, <code>email</code>, <code>password</code>, and <code>submit</code>.</p>
+            <p class="extra-desc">📝 Form elements need <code>name</code> attributes to send data to servers. Use <code>method="POST"</code> for sensitive data.</p>
+            <div class="demo-area">
+                <form class="row g-3">
+                    <div class="col-md-6"><input type="text" class="form-control" placeholder="First Name"></div>
+                    <div class="col-md-6"><input type="email" class="form-control" placeholder="Email Address"></div>
+                    <div class="col-12"><button type="button" class="btn btn-dark">Send Data</button></div>
+                </form>
+            </div>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;form</span> <span class="t-attr">action</span>=<span class="t-val">"/submit"</span> <span class="t-attr">method</span>=<span class="t-val">"post"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;input</span> <span class="t-attr">type</span>=<span class="t-val">"text"</span> <span class="t-attr">name</span>=<span class="t-val">"name"</span> <span class="t-attr">placeholder</span>=<span class="t-val">"Your name"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;button</span> <span class="t-attr">type</span>=<span class="t-val">"submit"</span><span class="t-tag">&gt;</span>Send<span class="t-tag">&lt;/button&gt;</span>
+<span class="t-tag">&lt;/form&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 09. SEMANTIC -->
+        <section id="section9" class="doc-section text-center">
+            <span class="chapter-badge">Chapter 09</span>
+            <h2 class="fw-bold">Semantic HTML5</h2>
+            <p>Tags like <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, and <code>&lt;main&gt;</code> give meaning to your layout.</p>
+            <p class="extra-desc">🏗️ Semantic tags improve SEO, accessibility, and code readability. They describe the role of each section.</p>
+            <div class="bg-light p-4 rounded-4 border">
+                <div class="p-2 mb-2 border border-primary text-primary fw-bold">&lt;header&gt;</div>
+                <div class="row g-2">
+                    <div class="col-4"><div class="p-4 border border-info text-info fw-bold">&lt;nav&gt;</div></div>
+                    <div class="col-8"><div class="p-4 border border-success text-success fw-bold">&lt;main&gt;</div></div>
+                </div>
+                <div class="p-2 mt-2 border border-dark text-dark fw-bold">&lt;footer&gt;</div>
+            </div>
+            <div class="code-window mt-3 text-start">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;header&gt;</span>Site Header<span class="t-tag">&lt;/header&gt;</span>
+<span class="t-tag">&lt;nav&gt;</span>Navigation<span class="t-tag">&lt;/nav&gt;</span>
+<span class="t-tag">&lt;main&gt;</span>Main content<span class="t-tag">&lt;/main&gt;</span>
+<span class="t-tag">&lt;article&gt;</span>Blog post<span class="t-tag">&lt;/article&gt;</span>
+<span class="t-tag">&lt;footer&gt;</span>Footer<span class="t-tag">&lt;/footer&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 10. DIV VS SPAN -->
+        <section id="section10" class="doc-section">
+            <span class="chapter-badge">Chapter 10</span>
+            <h2 class="fw-bold">Div vs Span</h2>
+            <p><code>Div</code> is a <strong>block</strong> level container (takes full width). <code>Span</code> is <strong>inline</strong> (takes only content width).</p>
+            <p class="extra-desc">🎨 Use <code>div</code> for layout wrappers and <code>span</code> for small inline styling like highlighting words.</p>
+            <div class="bg-secondary text-white p-3 mb-2 rounded">I am a div - I fill the space.</div>
+            <p>I contain a <span class="badge bg-primary">span element</span> inside a sentence.</p>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;div&gt;</span>Block container<span class="t-tag">&lt;/div&gt;</span>
+<span class="t-tag">&lt;span&gt;</span>inline highlight<span class="t-tag">&lt;/span&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 11. ENTITIES -->
+        <section id="section11" class="doc-section">
+            <span class="chapter-badge">Chapter 11</span>
+            <h2 class="fw-bold">HTML Entities</h2>
+            <p>Special characters that are reserved or not on a standard keyboard.</p>
+            <div class="table-responsive">
+                <table class="table">
+                    <tr><td>&amp;copy;</td><td>&copy; (Copyright)</td></tr>
+                    <tr><td>&amp;lt;</td><td>&lt; (Less than)</td></tr>
+                    <tr><td>&amp;hearts;</td><td>&hearts; (Heart)</td></tr>
+                </table>
+            </div>
+            <div class="code-window mt-2">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;p&gt;</span>Copyright &amp;copy; 2025<span class="t-tag">&lt;/p&gt;</span>
+5 &amp;lt; 10  →  5 &lt; 10</code></pre>
+            </div>
+        </section>
+
+        <!-- 12. IFRAMES -->
+        <section id="section12" class="doc-section">
+            <span class="chapter-badge">Chapter 12</span>
+            <h2 class="fw-bold">Iframes & Embeds</h2>
+            <p>Display another webpage or a Google Map inside your site.</p>
+            <p class="extra-desc">🌐 The <code>iframe</code> element embeds external content. Use <code>allowfullscreen</code> for videos and <code>sandbox</code> for security.</p>
+            <div class="ratio ratio-16x9 rounded overflow-hidden shadow">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube" allowfullscreen></iframe>
+            </div>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;iframe</span> <span class="t-attr">src</span>=<span class="t-val">"https://www.youtube.com/embed/VIDEO_ID"</span> <span class="t-attr">width</span>=<span class="t-val">"560"</span> <span class="t-attr">height</span>=<span class="t-val">"315"</span><span class="t-tag">&gt;&lt;/iframe&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 13. META & SEO -->
+        <section id="section13" class="doc-section">
+            <span class="chapter-badge">Chapter 13</span>
+            <h2 class="fw-bold">Meta Tags & SEO</h2>
+            <p>Information inside the <code>&lt;head&gt;</code> that helps Google understand your site.</p>
+            <p class="extra-desc">🔍 Meta descriptions appear in search results. Viewport tag ensures mobile responsiveness.</p>
+            <div class="code-window">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;meta</span> <span class="t-attr">charset</span>=<span class="t-val">"UTF-8"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;meta</span> <span class="t-attr">name</span>=<span class="t-val">"description"</span> <span class="t-attr">content</span>=<span class="t-val">"Free HTML Guide"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;meta</span> <span class="t-attr">name</span>=<span class="t-val">"viewport"</span> <span class="t-attr">content</span>=<span class="t-val">"width=device-width, initial-scale=1.0"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;meta</span> <span class="t-attr">name</span>=<span class="t-val">"author"</span> <span class="t-attr">content</span>=<span class="t-val">"Your Name"</span><span class="t-tag">&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 14. INTERACTIVE -->
+        <section id="section14" class="doc-section">
+            <span class="chapter-badge">Chapter 14</span>
+            <h2 class="fw-bold">Interactive HTML5</h2>
+            <p>Native components like collapsible details and progress bars.</p>
+            <details class="mb-3 p-3 border rounded">
+                <summary class="fw-bold">Click to reveal details</summary>
+                <p class="mt-2 mb-0">Surprise! This required zero JavaScript.</p>
+            </details>
+            <label>Loading Progress:</label>
+            <progress class="w-100" value="70" max="100"></progress>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;details&gt;</span>
+  <span class="t-tag">&lt;summary&gt;</span>Read more<span class="t-tag">&lt;/summary&gt;</span>
+  <span class="t-tag">&lt;p&gt;</span>Hidden content appears when clicked.<span class="t-tag">&lt;/p&gt;</span>
+<span class="t-tag">&lt;/details&gt;</span>
+<span class="t-tag">&lt;progress</span> <span class="t-attr">value</span>=<span class="t-val">"50"</span> <span class="t-attr">max</span>=<span class="t-val">"100"</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/progress&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 15. VALIDATION -->
+        <section id="section15" class="doc-section">
+            <span class="chapter-badge">Chapter 15</span>
+            <h2 class="fw-bold">Form Validation</h2>
+            <p>Use attributes like <code>required</code>, <code>min</code>, and <code>max</code> to validate data automatically.</p>
+            <p class="extra-desc">✅ Built-in validation prevents empty or invalid submissions. Combine with patterns (<code>pattern="[A-Za-z]{3}"</code>) for custom rules.</p>
+            <form>
+                <input type="email" class="form-control mb-2" placeholder="Email (Required)" required>
+                <button type="submit" class="btn btn-success">Submit Test</button>
+            </form>
+            <div class="code-window mt-3">
+                <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+                <pre><code><span class="t-tag">&lt;input</span> <span class="t-attr">type</span>=<span class="t-val">"email"</span> <span class="t-attr">required</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;input</span> <span class="t-attr">type</span>=<span class="t-val">"number"</span> <span class="t-attr">min</span>=<span class="t-val">"1"</span> <span class="t-attr">max</span>=<span class="t-val">"10"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;input</span> <span class="t-attr">pattern</span>=<span class="t-val">"[A-Za-z]{3}"</span> <span class="t-attr">title</span>=<span class="t-val">"3 letters"</span><span class="t-tag">&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <!-- 16. BEST PRACTICES -->
+        <section id="section16" class="doc-section">
+            <span class="chapter-badge">Chapter 16</span>
+            <h2 class="fw-bold">Industry Best Practices</h2>
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="p-3 border-start border-4 border-success bg-light">
+                        <h6 class="fw-bold">The Do's</h6>
+                        <ul class="small">
+                            <li>Use Semantic Tags</li>
+                            <li>Include <code>alt</code> for images</li>
+                            <li>Keep tags lowercase</li>
+                            <li>Validate your HTML</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 border-start border-4 border-danger bg-light">
+                        <h6 class="fw-bold">The Don'ts</h6>
+                        <ul class="small">
+                            <li>Don't use Tables for layout</li>
+                            <li>Don't skip the <code>&lt;!DOCTYPE&gt;</code></li>
+                            <li>Avoid inline styles</li>
+                            <li>Don't forget accessibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p class="extra-desc mt-3">✨ Validate your HTML with W3C Validator and always write accessible code. This makes your site future-proof and inclusive.</p>
+            <div class="inline-code-snip mt-2">
+                <span class="t-comm">&lt;!-- Always close tags, use indentation, and add lang attribute --&gt;</span>
+            </div>
+        </section>
+
+        <!-- ========== QUIZ SECTION (5 questions) ========== -->
+        <section id="quizSection" class="doc-section">
+            <span class="chapter-badge">Test Your Knowledge</span>
+            <h2 class="fw-bold">📝 HTML5 Quiz</h2>
+            <div class="explanation">
+                How well do you remember HTML? Answer these 5 questions covering tags, attributes, semantic elements, forms, and best practices.
+            </div>
+            <div id="quizContainer" class="quiz-container"></div>
+            <div class="mt-3">
+                <button id="submitQuiz" class="btn btn-primary">✅ Submit Answers</button>
+                <button id="resetQuiz" class="btn btn-outline-secondary ms-2">🔄 Reset Quiz</button>
+            </div>
+            <div id="quizResult" class="tip mt-3" style="display:none;"></div>
+        </section>
+
+        <!-- 17. CONCLUSION -->
+        <section id="section17" class="doc-section text-center py-5">
+            <span class="chapter-badge">Chapter 17</span>
+            <h2 class="fw-bold display-6">You're Ready to Build! 🚀</h2>
+            <p class="mt-4 lead">You've covered all the core foundations of HTML5. Your next step is to learn <strong>CSS</strong> to style these elements and make them beautiful.</p>
+            <p class="extra-desc">Practice by building a simple webpage, experiment with forms and semantic layout. The web is yours!</p>
+            <div class="mt-5">
+                <a href="/ePortfolio/Css.html" class="btn btn-primary btn-lg rounded-pill px-5">Continue to CSS Mastery</a>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<footer class="bg-dark text-white-50 py-5 mt-5 text-center">
+    <div class="container">
+        <p class="mb-0">© 2026 Web Guides Documentation | Built for CET138</p>
+        <div class="mt-3">
+            <a href="#" class="text-white-50 me-3">Privacy</a>
+            <a href="#" class="text-white-50">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function copyCode(button) {
+        const codeBlock = button.parentElement.nextElementSibling;
+        let codeText = "";
+        if (codeBlock.tagName === 'PRE') {
+            codeText = codeBlock.innerText;
+        } else {
+            codeText = codeBlock.querySelector('code')?.innerText || codeBlock.innerText;
+        }
+        navigator.clipboard.writeText(codeText).then(() => {
+            const originalText = button.innerText;
+            button.innerText = "Copied!";
+            button.style.color = "#34d399";
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.style.color = "#94a3b8";
+            }, 2000);
+        });
+    }
+
+    // ========== QUIZ LOGIC (5 questions covering HTML) ==========
+    const quizQuestions = [
+        { text: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"], correct: 0 },
+        { text: "Which HTML tag is used to link an external CSS file?", options: ["&lt;style&gt;", "&lt;link&gt;", "&lt;css&gt;", "&lt;script&gt;"], correct: 1 },
+        { text: "Which attribute specifies an image's alternative text?", options: ["title", "src", "alt", "href"], correct: 2 },
+        { text: "Which HTML element defines the most important heading?", options: ["&lt;h6&gt;", "&lt;head&gt;", "&lt;h1&gt;", "&lt;heading&gt;"], correct: 2 },
+        { text: "Which tag is used to create an unordered list?", options: ["&lt;ol&gt;", "&lt;list&gt;", "&lt;ul&gt;", "&lt;li&gt;"], correct: 2 }
+    ];
+
+    let userSelections = new Array(quizQuestions.length).fill(null);
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        if (!container) return;
+        let html = '';
+        quizQuestions.forEach((q, idx) => {
+            html += `<div class="quiz-question">
+                        <strong><span class="question-number">${idx + 1}.</span> ${q.text}</strong><br>`;
+            q.options.forEach((opt, optIdx) => {
+                const isChecked = (userSelections[idx] === optIdx);
+                html += `<label class="quiz-option d-block">
+                            <input type="radio" name="q${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''} 
+                                   onclick="setAnswer(${idx}, ${optIdx})"> ${opt}
+                         </label>`;
+            });
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    window.setAnswer = function(qIndex, optIndex) {
+        userSelections[qIndex] = optIndex;
+    };
+
+    function calculateScore() {
+        let score = 0;
+        for (let i = 0; i < quizQuestions.length; i++) {
+            if (userSelections[i] === quizQuestions[i].correct) score++;
+        }
+        return score;
+    }
+
+    function checkAllQuestionsAnswered() {
+        const unanswered = [];
+        for (let i = 0; i < userSelections.length; i++) {
+            if (userSelections[i] === null) unanswered.push(i + 1);
+        }
+        return unanswered;
+    }
+
+    function showResults() {
+        const unanswered = checkAllQuestionsAnswered();
+        if (unanswered.length > 0) {
+            alert(`⚠️ Please answer all questions before submitting. Unanswered: ${unanswered.join(', ')}`);
+            return;
+        }
+
+        const score = calculateScore();
+        const total = quizQuestions.length;
+        const percentage = Math.round((score / total) * 100);
+        let feedback = '';
+        if (percentage >= 80) feedback = '🌟 Excellent! You\'ve mastered HTML basics!';
+        else if (percentage >= 60) feedback = '👍 Good job! Review the sections on links and lists.';
+        else feedback = '📚 Keep learning! Revisit the demos and try again.';
+
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+            <strong>📊 Your Score: ${score} / ${total} (${percentage}%)</strong><br>
+            ${feedback}<br>
+            <button id="showAnswersBtn" class="btn btn-sm btn-info mt-2">🔍 Show Correct Answers</button>
+        `;
+
+        const showBtn = document.getElementById('showAnswersBtn');
+        if (showBtn) {
+            showBtn.onclick = () => showCorrectAnswers();
+        }
+    }
+
+    function showCorrectAnswers() {
+        let answersHtml = '<div class="mt-3"><strong>✅ Correct Answers:</strong><ul>';
+        for (let i = 0; i < quizQuestions.length; i++) {
+            const q = quizQuestions[i];
+            const userAnswerText = (userSelections[i] !== null) ? q.options[userSelections[i]] : 'Not answered';
+            const isUserCorrect = (userSelections[i] === q.correct);
+            const correctText = q.options[q.correct];
+            answersHtml += `<li><strong>${i+1}. ${q.text}</strong><br>
+                            ✔️ Correct answer: ${correctText}<br>
+                            📌 Your answer: ${userAnswerText} ${isUserCorrect ? '✅' : '❌'}</li>`;
+        }
+        answersHtml += '</ul></div>';
+        
+        const resultDiv = document.getElementById('quizResult');
+        if (!document.getElementById('existingAnswersSection')) {
+            const answersSection = document.createElement('div');
+            answersSection.id = 'existingAnswersSection';
+            answersSection.innerHTML = answersHtml;
+            resultDiv.appendChild(answersSection);
+        } else {
+            document.getElementById('existingAnswersSection').innerHTML = answersHtml;
+        }
+    }
+
+    function resetQuiz() {
+        userSelections.fill(null);
+        renderQuiz();
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'none';
+        resultDiv.innerHTML = '';
+        const existingSection = document.getElementById('existingAnswersSection');
+        if (existingSection) existingSection.remove();
+    }
+
+    document.getElementById('submitQuiz')?.addEventListener('click', showResults);
+    document.getElementById('resetQuiz')?.addEventListener('click', resetQuiz);
+    renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Full Stack Development | Complete Guide with Interactive Demos & Quiz</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --code-bg: #1e1e1e;
+            --nav-bg: #0a0f1f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light-bg);
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        .container {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 15, 31, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 1rem 0;
+        }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .nav-link {
+            font-weight: 500;
+            color: #cbd5e1 !important;
+            margin: 0 10px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+            text-shadow: 0 0 6px rgba(14,165,233,0.3);
+        }
+
+        /* Hero */
+        .hero {
+            background: radial-gradient(circle at 80% 20%, #14283c, #050a14);
+            padding: 80px 0 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #fff, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-tag {
+            background: rgba(14, 165, 233, 0.25);
+            color: #7dd3fc;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Doc Sections */
+        .doc-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 10px 15px -3px rgba(0,0,0,0.03);
+        }
+        .chapter-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Windows */
+        .code-window {
+            background: var(--code-bg);
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .code-header {
+            background: #2d2d2d;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mac-dots span {
+            height: 10px; width: 10px; border-radius: 50%;
+            display: inline-block; margin-right: 5px;
+        }
+        pre {
+            margin: 0; padding: 20px; color: #e2e8f0;
+            font-family: 'Fira Code', monospace; font-size: 0.85rem;
+            white-space: pre-wrap; word-break: break-word;
+        }
+        .btn-copy {
+            background: transparent; border: 1px solid #4b5563; color: #94a3b8;
+            font-size: 0.7rem; padding: 2px 12px; border-radius: 6px; transition: 0.3s;
+        }
+        .btn-copy:hover { border-color: var(--primary); color: white; }
+
+        .explanation {
+            background: #eef2ff;
+            border-left: 5px solid var(--primary);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+        .demo-area {
+            background: #f9fafb;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+            position: relative;
+        }
+        .demo-area::after {
+            content: "LIVE DEMO";
+            position: absolute;
+            top: -10px; right: 20px;
+            background: #cbd5e1;
+            font-size: 0.65rem; font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .tip {
+            background: #fef9c3;
+            border-left: 5px solid #eab308;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        .warning-box {
+            background: #fff1f2;
+            border-left: 5px solid #f43f5e;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        .tech-stack-card {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+        }
+        .tech-stack-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .step-log {
+            background: #1e293b;
+            color: #a5f3c3;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            white-space: pre-line;
+            min-height: 60px;
+        }
+
+        /* Architecture diagram */
+        .arch-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .arch-box {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            text-align: center;
+            min-width: 130px;
+        }
+        .arch-box i { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        .arch-box h6 { font-weight: 700; font-size: 0.85rem; margin: 0; }
+        .arch-box small { font-size: 0.72rem; color: #64748b; }
+        .arch-arrow {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin: 0 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Timeline */
+        .roadmap-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            align-items: flex-start;
+        }
+        .roadmap-dot {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
+            color: white;
+        }
+        .roadmap-content { flex: 1; padding-top: 4px; }
+        .roadmap-content strong { display: block; font-size: 0.95rem; color: #0f172a; }
+        .roadmap-content span { font-size: 0.85rem; color: #64748b; }
+
+        /* Quiz */
+        #quizContainer { max-height: 550px; overflow-y: auto; padding-right: 10px; }
+        .quiz-option { margin-bottom: 0.5rem; cursor: pointer; }
+        .quiz-question { margin-bottom: 1.5rem; padding: 0.75rem; background: #f8fafc; border-radius: 12px; }
+        .question-number { font-weight: 800; color: var(--primary); margin-right: 0.5rem; }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 2rem;
+            border-radius: 2rem 2rem 0 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .doc-section { padding: 1.2rem; }
+            .hero-title { font-size: 2.5rem; }
+            #quizContainer { max-height: 400px; }
+            .arch-diagram { flex-direction: column; gap: 0.5rem; }
+            .arch-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand text-white" href="./index.html"><i class="fas fa-code text-info me-2"></i>Rojla.dev</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fas fa-home me-1"></i>Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="./html.html"><i class="fab fa-html5 me-1"></i>HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="./Css.html"><i class="fab fa-css3-alt me-1"></i>CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="./javascript.html"><i class="fab fa-js me-1"></i>JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="./Bootstrap.html"><i class="fab fa-bootstrap me-1"></i>Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./fullstack.html"><i class="fas fa-cubes me-1"></i>Full Stack</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="hero-tag">From Frontend to Backend – Complete Guide</span>
+                <h1 class="hero-title">Full Stack Development<br>Mastery.</h1>
+                <p class="lead text-white-50 mt-3">Build complete web applications. Learn frontend, backend, databases, APIs, authentication, deployment and security — with interactive demos and real-world simulations.</p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <a href="#intro" class="btn btn-primary btn-lg px-4 rounded-pill fw-bold">Start Learning</a>
+                    <a href="#quiz" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-bold">Test Your Knowledge</a>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="code-window mb-0">
+                    <div class="code-header">
+                        <div class="mac-dots">
+                            <span style="background:#ff5f56"></span>
+                            <span style="background:#ffbd2e"></span>
+                            <span style="background:#27c93f"></span>
+                        </div>
+                        <small class="text-muted">fullstack.js</small>
+                    </div>
+                    <pre><code><span style="color:#7dd3fc">// Full stack mindset</span>
+<span style="color:#7dd3fc">async function</span> <span style="color:#fbbf24">fetchDashboard</span>() {
+  <span style="color:#7dd3fc">const</span> user = <span style="color:#7dd3fc">await</span> <span style="color:#fbbf24">fetch</span>(<span style="color:#34d399">'/api/user'</span>);
+  <span style="color:#7dd3fc">const</span> posts = <span style="color:#7dd3fc">await</span> <span style="color:#fbbf24">fetch</span>(<span style="color:#34d399">'/api/posts'</span>);
+  <span style="color:#7dd3fc">return</span> { user, posts };
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container mt-4">
+
+    <!-- Quick Access -->
+    <div class="doc-section text-center">
+        <span class="chapter-badge">Quick Access</span>
+        <h2 class="fw-bold">Explore All Technology Guides</h2>
+        <p>Click any button below to see detailed demos, code snippets and interactive examples.</p>
+        <div class="row g-3 mt-2">
+            <div class="col-md-3"><a href="./html.html" class="btn btn-outline-primary w-100 py-2"><i class="fab fa-html5 me-2"></i>HTML Demos</a></div>
+            <div class="col-md-3"><a href="./Css.html" class="btn btn-outline-success w-100 py-2"><i class="fab fa-css3-alt me-2"></i>CSS Demos</a></div>
+            <div class="col-md-3"><a href="./Bootstrap.html" class="btn btn-outline-info w-100 py-2"><i class="fab fa-bootstrap me-2"></i>Bootstrap Demos</a></div>
+            <div class="col-md-3"><a href="./javascript.html" class="btn btn-outline-warning w-100 py-2"><i class="fab fa-js me-2"></i>JavaScript Demos</a></div>
+        </div>
+    </div>
+
+    <!-- Chapter 01: What is Full Stack -->
+    <section id="intro" class="doc-section">
+        <span class="chapter-badge">Chapter 01</span>
+        <h2 class="fw-bold">What is Full Stack Development?</h2>
+        <div class="explanation">
+            <strong>Full stack development</strong> is the practice of building both the <strong>front end (client side)</strong> and <strong>back end (server side)</strong> of a web application, along with managing the database. A full stack developer can handle:
+            <ul class="mt-2" style="margin-left:1.2rem;">
+                <li>User interfaces with HTML, CSS, JavaScript, and modern frameworks (React, Vue, Angular)</li>
+                <li>Server logic using Node.js, Python (Django/Flask), PHP, Ruby on Rails, or Java</li>
+                <li>Databases – SQL (PostgreSQL, MySQL) or NoSQL (MongoDB)</li>
+                <li>APIs – RESTful or GraphQL to connect frontend and backend</li>
+                <li>Deployment & DevOps – cloud platforms (AWS, Vercel, Heroku), Docker, CI/CD</li>
+            </ul>
+        </div>
+        <div class="tip">
+            🍽️ <strong>Restaurant Analogy:</strong><br>
+            • <strong>Frontend</strong> = menu, tables, ambience (what the customer sees)<br>
+            • <strong>Backend</strong> = kitchen (prepares food, handles orders)<br>
+            • <strong>Database</strong> = fridge/pantry (stores ingredients/data)<br>
+            • <strong>API</strong> = waiter (takes order to kitchen, brings food back)
+        </div>
+
+        <!-- Architecture diagram -->
+        <h5 class="fw-bold mt-4 mb-3">Full Stack Architecture at a Glance</h5>
+        <div class="arch-diagram">
+            <div class="arch-box">
+                <i class="fas fa-laptop text-primary"></i>
+                <h6>Frontend</h6>
+                <small>HTML · CSS · JS</small>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box">
+                <i class="fas fa-server text-success"></i>
+                <h6>Backend API</h6>
+                <small>Node.js · Express</small>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box">
+                <i class="fas fa-database text-warning"></i>
+                <h6>Database</h6>
+                <small>MongoDB · MySQL</small>
+            </div>
+        </div>
+
+        <div class="code-window mt-2">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// Simple full stack architecture flow</span>
+<span style="color:#94a3b8">Frontend (React)</span>  →  <span style="color:#94a3b8">Backend (Node/Express)</span>  →  <span style="color:#94a3b8">Database (MongoDB)</span>
+      ← JSON API ←          ←  Query result ←
+
+<span style="color:#7dd3fc">// Example: fetching a user profile</span>
+<span style="color:#64748b">// 1. User visits /profile in the browser</span>
+<span style="color:#64748b">// 2. React sends: GET /api/user/42</span>
+<span style="color:#64748b">// 3. Express queries: db.users.findById(42)</span>
+<span style="color:#64748b">// 4. MongoDB returns the user document</span>
+<span style="color:#64748b">// 5. Express sends JSON back to React</span>
+<span style="color:#64748b">// 6. React renders the profile page</span></code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 02: Why Full Stack -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 02</span>
+        <h2 class="fw-bold">Why Full Stack Development Matters</h2>
+        <div class="explanation">
+            <ul>
+                <li><strong>End-to-end understanding</strong> – you see the entire picture, from UI to database.</li>
+                <li><strong>Faster problem solving</strong> – trace bugs from the user interface all the way to the database.</li>
+                <li><strong>Flexibility & career growth</strong> – highly valued in startups and enterprises alike.</li>
+                <li><strong>Independent project delivery</strong> – build MVPs alone or lead cross-functional teams.</li>
+                <li><strong>Better collaboration</strong> – communicate effectively with frontend and backend specialists.</li>
+            </ul>
+        </div>
+        <div class="code-window mt-2">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#64748b">// A full stack developer can debug from UI to database</span>
+<span style="color:#7dd3fc">1. User reports:</span> "Profile picture not showing"
+<span style="color:#7dd3fc">2. Check frontend:</span> Is the image URL correct? Does Network tab show 404?
+<span style="color:#7dd3fc">3. Check backend:</span> Does GET /api/user/avatar return correct data?
+<span style="color:#7dd3fc">4. Check database:</span> SELECT avatar_url FROM users WHERE id = ?</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 03: Popular Stacks -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 03</span>
+        <h2 class="fw-bold">Popular Full Stack Technology Stacks</h2>
+        <p class="text-secondary mb-3">A "stack" is the combination of technologies used to build a full application. Here are the most popular ones:</p>
+        <div class="row g-4 mt-1">
+            <div class="col-md-3 col-6">
+                <div class="tech-stack-card">
+                    <i class="fab fa-react fa-2x text-primary"></i>
+                    <i class="fab fa-node-js fa-2x text-success"></i>
+                    <h5 class="mt-2">MERN</h5>
+                    <p class="text-secondary" style="font-size:0.85rem;">MongoDB, Express, React, Node.js</p>
+                    <span class="badge bg-primary-subtle text-primary" style="font-size:0.7rem;">Most Popular</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="tech-stack-card">
+                    <i class="fab fa-angular fa-2x text-danger"></i>
+                    <i class="fab fa-node-js fa-2x text-success"></i>
+                    <h5 class="mt-2">MEAN</h5>
+                    <p class="text-secondary" style="font-size:0.85rem;">MongoDB, Express, Angular, Node</p>
+                    <span class="badge bg-danger-subtle text-danger" style="font-size:0.7rem;">Enterprise</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="tech-stack-card">
+                    <i class="fab fa-python fa-2x text-primary"></i>
+                    <i class="fab fa-react fa-2x text-info"></i>
+                    <h5 class="mt-2">Django + React</h5>
+                    <p class="text-secondary" style="font-size:0.85rem;">Python backend + React frontend</p>
+                    <span class="badge bg-info-subtle text-info" style="font-size:0.7rem;">Powerful</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="tech-stack-card">
+                    <i class="fab fa-php fa-2x text-secondary"></i>
+                    <i class="fas fa-database fa-2x text-warning"></i>
+                    <h5 class="mt-2">LAMP</h5>
+                    <p class="text-secondary" style="font-size:0.85rem;">Linux, Apache, MySQL, PHP</p>
+                    <span class="badge bg-warning-subtle text-warning" style="font-size:0.7rem;">Classic</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 04: API Lifecycle Simulation -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 04 · Interactive Demo</span>
+        <h2 class="fw-bold">How It Works: API Request Lifecycle</h2>
+        <div class="explanation">
+            <strong>API (Application Programming Interface)</strong> is how the frontend and backend communicate. The frontend sends HTTP requests, the backend processes them and returns JSON data. Click the button below to watch a full simulated API call step-by-step.
+        </div>
+        <div class="demo-area">
+            <button id="apiSimulateBtn" class="btn btn-primary fw-bold">
+                🚀 Simulate API Request (Frontend → Backend → DB)
+            </button>
+            <div id="apiLog" class="step-log">Ready. Click to simulate a full API call.</div>
+            <div id="apiResponse" class="mt-2 p-3 rounded" style="background:#f1f5f9; color:#0f172a; display:none; font-family:'Fira Code',monospace; font-size:0.85rem;"></div>
+        </div>
+        <div class="code-window">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// Frontend: fetch products from the API</span>
+fetch('/api/products')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+<span style="color:#7dd3fc">// Backend (Node.js + Express)</span>
+app.get('/api/products', async (req, res) => {
+  const products = await db.query('SELECT * FROM products');
+  res.json(products);
+});</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 05: REST API Methods -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 05</span>
+        <h2 class="fw-bold">REST API – HTTP Methods Explained</h2>
+        <div class="explanation">
+            REST APIs use standard <strong>HTTP methods</strong> to perform CRUD (Create, Read, Update, Delete) operations. Every action maps to a specific method:
+        </div>
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 border" style="border-left: 4px solid #22c55e !important;">
+                    <span class="badge bg-success me-2">GET</span><strong>Read data</strong>
+                    <p class="text-secondary mb-0 mt-1" style="font-size:0.85rem;">Retrieve a resource. No body sent. E.g. <code>GET /api/users</code></p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 border" style="border-left: 4px solid #3b82f6 !important;">
+                    <span class="badge bg-primary me-2">POST</span><strong>Create data</strong>
+                    <p class="text-secondary mb-0 mt-1" style="font-size:0.85rem;">Send data in the body. E.g. <code>POST /api/users</code> with JSON body</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 border" style="border-left: 4px solid #f59e0b !important;">
+                    <span class="badge bg-warning text-dark me-2">PUT</span><strong>Update (replace) data</strong>
+                    <p class="text-secondary mb-0 mt-1" style="font-size:0.85rem;">Replace full resource. E.g. <code>PUT /api/users/42</code></p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 border" style="border-left: 4px solid #ef4444 !important;">
+                    <span class="badge bg-danger me-2">DELETE</span><strong>Delete data</strong>
+                    <p class="text-secondary mb-0 mt-1" style="font-size:0.85rem;">Remove a resource. E.g. <code>DELETE /api/users/42</code></p>
+                </div>
+            </div>
+        </div>
+        <div class="code-window mt-3">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// CRUD operations with Express.js</span>
+
+<span style="color:#22c55e">// READ – Get all users</span>
+app.get('/api/users', (req, res) => {
+  res.json(users);
+});
+
+<span style="color:#3b82f6">// CREATE – Add a new user</span>
+app.post('/api/users', (req, res) => {
+  const newUser = req.body;
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
+
+<span style="color:#f59e0b">// UPDATE – Replace a user</span>
+app.put('/api/users/:id', (req, res) => {
+  users[req.params.id] = req.body;
+  res.json(users[req.params.id]);
+});
+
+<span style="color:#ef4444">// DELETE – Remove a user</span>
+app.delete('/api/users/:id', (req, res) => {
+  users.splice(req.params.id, 1);
+  res.json({ message: 'User deleted' });
+});</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 06: Authentication Flow (JWT) -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 06</span>
+        <h2 class="fw-bold">Authentication Flow (JWT)</h2>
+        <div class="explanation">
+            <strong>JWT (JSON Web Token)</strong> is a secure way to authenticate users. After login, the backend issues a signed token. The frontend stores it and sends it with every subsequent request inside the <code>Authorization</code> header. This proves the user's identity without storing session data on the server.
+        </div>
+        <div class="demo-area">
+            <p class="fw-bold mb-3">🔐 Simulate a JWT Login</p>
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="authEmail" class="form-control" placeholder="demo@example.com">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="authPassword" class="form-control" placeholder="123456">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button id="jwtBtn" class="btn btn-success w-100">Login</button>
+                </div>
+            </div>
+            <div id="jwtLog" class="step-log mt-3">Enter credentials and click Login to simulate JWT authentication.</div>
+        </div>
+        <div class="tip">💡 <strong>Try it:</strong> Use email <code>demo@example.com</code> and password <code>123456</code> to see a successful JWT flow. Try wrong credentials to see rejection.</div>
+        <div class="code-window">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// JWT verification middleware (Node.js)</span>
+function authenticateToken(req, res, next) {
+  const token = req.headers['authorization']?.split(' ')[1];
+  if (!token) return res.sendStatus(401);
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (err) return res.sendStatus(403);
+    req.user = user;
+    next();
+  });
+}
+
+<span style="color:#7dd3fc">// Protected route – only accessible with valid token</span>
+app.get('/api/dashboard', authenticateToken, (req, res) => {
+  res.json({ message: `Welcome, ${req.user.name}` });
+});</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 07: Full Stack Login Demo -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 07 · Live Demo</span>
+        <h2 class="fw-bold">🔐 Full Stack Login Simulation</h2>
+        <p class="text-secondary">This demo simulates the complete frontend → backend → database flow of a real login system, including field validation, mock API calls and token issuance.</p>
+        <div class="demo-area">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+                            <h4 class="card-title text-center mb-3">🔐 Login to Dashboard</h4>
+                            <div class="mb-3">
+                                <label class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="demoEmail" placeholder="demo@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="demoPassword" placeholder="Password (min 6 chars)">
+                            </div>
+                            <button id="loginBtn" class="btn btn-primary w-100 py-2">Sign In (Mock Request)</button>
+                            <div id="liveMessage" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="loginSimLog" class="step-log mt-3">✨ Try email: demo@example.com / password: 123456 — Full stack simulation.</div>
+        </div>
+        <div class="code-window">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// Frontend – validate and submit login</span>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const pwd = document.getElementById('password').value;
+  if (!email.includes('@') || pwd.length < 6) return showError();
+  const response = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password: pwd })
+  });
+  if (response.ok) showSuccess();
+});</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 08: Databases -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 08</span>
+        <h2 class="fw-bold">Databases – SQL vs NoSQL</h2>
+        <div class="explanation">
+            Databases store and retrieve your application's data. There are two major types: <strong>SQL (relational)</strong> and <strong>NoSQL (non-relational)</strong>. Choosing the right one depends on your data structure and scale requirements.
+        </div>
+        <div class="row g-4 mt-1">
+            <div class="col-md-6">
+                <div class="p-3 border rounded-3" style="border-left: 4px solid #3b82f6 !important;">
+                    <h5 class="fw-bold"><i class="fas fa-table text-primary me-2"></i>SQL (Relational)</h5>
+                    <p class="text-secondary" style="font-size:0.88rem;">Data stored in tables with rows and columns. Strict schema. Great for structured, related data.</p>
+                    <strong style="font-size:0.85rem;">Examples:</strong> MySQL, PostgreSQL, SQLite, MariaDB
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 border rounded-3" style="border-left: 4px solid #22c55e !important;">
+                    <h5 class="fw-bold"><i class="fas fa-leaf text-success me-2"></i>NoSQL (Non-Relational)</h5>
+                    <p class="text-secondary" style="font-size:0.88rem;">Data stored as documents, key-value pairs or graphs. Flexible schema. Great for unstructured data and scale.</p>
+                    <strong style="font-size:0.85rem;">Examples:</strong> MongoDB, Firebase, Redis, DynamoDB
+                </div>
+            </div>
+        </div>
+        <div class="code-window mt-3">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// SQL Query (MySQL / PostgreSQL)</span>
+SELECT name, email FROM users
+WHERE age > 18
+ORDER BY name ASC;
+
+<span style="color:#7dd3fc">// NoSQL Query (MongoDB)</span>
+db.users.find(
+  { age: { $gt: 18 } },
+  { name: 1, email: 1 }
+).sort({ name: 1 });</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 09: Deployment & CI/CD -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 09</span>
+        <h2 class="fw-bold">Deployment & CI/CD Pipeline</h2>
+        <div class="explanation">
+            <strong>CI/CD (Continuous Integration / Continuous Deployment)</strong> automates testing and deployment. Every time you push code to GitHub, a pipeline can build, test, and deploy your application automatically to a cloud server.
+        </div>
+        <div class="row g-3 mt-2">
+            <div class="col-md-4">
+                <div class="tech-stack-card text-start p-3">
+                    <i class="fab fa-github fa-2x text-dark mb-2 d-block"></i>
+                    <h6 class="fw-bold">GitHub / GitLab</h6>
+                    <small class="text-secondary">Source code hosting & version control. Triggers the CI/CD pipeline on push or pull request.</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tech-stack-card text-start p-3">
+                    <i class="fas fa-vial fa-2x text-warning mb-2 d-block"></i>
+                    <h6 class="fw-bold">CI – Automated Testing</h6>
+                    <small class="text-secondary">GitHub Actions, CircleCI or Jenkins run your tests automatically on every commit to catch bugs early.</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tech-stack-card text-start p-3">
+                    <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2 d-block"></i>
+                    <h6 class="fw-bold">CD – Auto Deploy</h6>
+                    <small class="text-secondary">Vercel, Netlify, Railway or AWS deploy the app automatically after tests pass. Zero downtime.</small>
+                </div>
+            </div>
+        </div>
+        <div class="code-window mt-3">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#64748b"># Typical Git workflow with CI/CD</span>
+git checkout -b feature/new-api-endpoint
+git add .
+git commit -m "feat: add user profile endpoint"
+git push origin feature/new-api-endpoint
+<span style="color:#64748b"># → GitHub Actions runs tests automatically</span>
+<span style="color:#64748b"># → Open Pull Request → code review → merge to main</span>
+<span style="color:#64748b"># → CI/CD auto-deploys to Vercel / Netlify / AWS</span>
+
+<span style="color:#7dd3fc"># GitHub Actions workflow file (.github/workflows/deploy.yml)</span>
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: npm install
+      - run: npm test
+      - run: npm run build</code></pre>
+        </div>
+    </section>
+
+    <!-- Chapter 10: Security Best Practices -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 10</span>
+        <h2 class="fw-bold">Security Best Practices</h2>
+        <p class="text-secondary">Security is not optional — it must be built in from the start. Here are the most important practices every full stack developer must follow:</p>
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <div class="success-box"><i class="fas fa-lock text-success me-2"></i><strong>HTTPS & HSTS</strong> — Encrypt all traffic between client and server.</div>
+                <div class="success-box"><i class="fas fa-key text-success me-2"></i><strong>Hash passwords with bcrypt</strong> — Never store plain text passwords.</div>
+                <div class="success-box"><i class="fas fa-shield-alt text-success me-2"></i><strong>CSRF protection & XSS sanitisation</strong> — Prevent cross-site attacks.</div>
+            </div>
+            <div class="col-md-6">
+                <div class="success-box"><i class="fas fa-eye-slash text-success me-2"></i><strong>Environment variables</strong> — Store API keys and secrets in <code>.env</code>, never in code.</div>
+                <div class="success-box"><i class="fas fa-tachometer-alt text-success me-2"></i><strong>Rate limiting</strong> — Prevent brute force and DDoS attacks.</div>
+                <div class="success-box"><i class="fas fa-database text-success me-2"></i><strong>Parameterised queries</strong> — Prevent SQL injection attacks.</div>
+            </div>
+        </div>
+        <div class="code-window mt-3">
+            <div class="code-header">
+                <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code><span style="color:#7dd3fc">// Password hashing with bcrypt (Node.js)</span>
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
+
+<span style="color:#64748b">// When user registers:</span>
+const hashedPassword = await bcrypt.hash(plainPassword, saltRounds);
+db.users.insert({ email, password: hashedPassword }); <span style="color:#64748b">// store hashed</span>
+
+<span style="color:#64748b">// When user logs in:</span>
+const isMatch = await bcrypt.compare(plainPassword, storedHash);
+if (isMatch) { <span style="color:#64748b">// grant access</span> }
+
+<span style="color:#7dd3fc">// Parameterised SQL query (prevents SQL injection)</span>
+const user = await db.query(
+  'SELECT * FROM users WHERE email = $1', [email]
+);</code></pre>
+        </div>
+        <div class="warning-box">
+            <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+            <strong>Common mistake:</strong> Never put API keys or database passwords in your source code or push them to GitHub. Always use environment variables (<code>.env</code> file) and add <code>.env</code> to your <code>.gitignore</code>.
+        </div>
+    </section>
+
+    <!-- Chapter 11: Full Stack Journey Simulator -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 11 · Interactive Experience</span>
+        <h2 class="fw-bold">Full Stack Journey Simulator</h2>
+        <p class="text-secondary mb-3">Click the button to watch the complete journey of a user request — from the browser all the way through the backend to the database and back.</p>
+        <div class="demo-area">
+            <button id="fullStackJourneyBtn" class="btn btn-primary btn-lg fw-bold">
+                🚀 Start Full Stack Simulation
+            </button>
+            <div id="journeyLog" class="step-log mt-3">Ready to simulate. Click the button above.</div>
+            <div id="journeyResult" class="mt-3 p-3 rounded" style="background:#f1f5f9; color:#0f172a; display:none; font-size:0.88rem;"></div>
+        </div>
+    </section>
+
+    <!-- Chapter 12: Developer Roadmap -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 12</span>
+        <h2 class="fw-bold">Full Stack Developer Roadmap</h2>
+        <p class="text-secondary mb-4">Follow this step-by-step roadmap to become a well-rounded full stack developer:</p>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#ef4444">1</div>
+            <div class="roadmap-content">
+                <strong>HTML & CSS Fundamentals</strong>
+                <span>Learn semantic HTML5, forms, Flexbox, Grid, and responsive design. This is your foundation.</span>
+            </div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#f59e0b">2</div>
+            <div class="roadmap-content">
+                <strong>JavaScript & DOM</strong>
+                <span>Master variables, functions, events, async/await, Fetch API and ES6+ features.</span>
+            </div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#22c55e">3</div>
+            <div class="roadmap-content">
+                <strong>Frontend Framework</strong>
+                <span>Pick one: React.js (most popular), Vue.js, or Angular. Learn components, state, and routing.</span>
+            </div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#3b82f6">4</div>
+            <div class="roadmap-content">
+                <strong>Backend with Node.js & Express</strong>
+                <span>Build REST APIs, handle routing, middleware, authentication and file uploads.</span>
+            </div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#8b5cf6">5</div>
+            <div class="roadmap-content">
+                <strong>Database Design</strong>
+                <span>Learn SQL (PostgreSQL or MySQL) AND NoSQL (MongoDB). Understand schemas, queries, indexing and relationships.</span>
+            </div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#ec4899">6</div>
+            <div class="roadmap-content">
+                <strong>Authentication & Security</strong>
+                <span>Implement JWT, OAuth, bcrypt password hashing, CORS, rate limiting and input validation.</span>
+            </div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:#0ea5e9">7</div>
+            <div class="roadmap-content">
+                <strong>Deployment & DevOps</strong>
+                <span>Deploy on Vercel, Railway or AWS. Set up CI/CD pipelines with GitHub Actions. Use Docker basics.</span>
+            </div>
+        </div>
+        <div class="tip mt-2">🎯 <strong>Pro tip:</strong> Don't try to learn everything at once. Build a small project at each phase — a to-do app, a blog, a user auth system — before moving to the next phase.</div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="doc-section">
+        <span class="chapter-badge">Bonus Challenge</span>
+        <h2 class="fw-bold">📝 Test Your Knowledge – Full Stack Quiz</h2>
+        <div class="explanation">
+            How well do you understand Full Stack development, HTML, CSS, Bootstrap, and JavaScript? Answer all 10 questions, submit and see your score with detailed feedback.
+        </div>
+        <div id="quizContainer" class="demo-area" style="text-align:left;"></div>
+        <div class="mt-3">
+            <button id="submitQuiz" class="btn btn-primary fw-bold">✅ Submit Answers</button>
+            <button id="resetQuiz" class="btn btn-outline-secondary ms-2">🔄 Reset Quiz</button>
+        </div>
+        <div id="quizResult" class="tip mt-3" style="display:none;"></div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="doc-section text-center">
+        <span class="chapter-badge">Final Chapter</span>
+        <h2 class="fw-bold display-6">Your Full Stack Journey Starts Here 🚀</h2>
+        <p class="lead">You've explored the complete landscape — from frontend structure to backend APIs, databases, authentication, deployment and security. Now it's time to build your first full stack project and bring your ideas to life.</p>
+        <a href="./html.html" class="btn btn-primary btn-lg rounded-pill px-5 mt-3">
+            <i class="fab fa-html5 me-2"></i>Start with HTML
+        </a>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p class="mb-0">© 2026 Rojla Manandhar · Web Guides Portfolio</p>
+        <div class="mt-3">
+            <a href="./index.html" class="text-white-50 me-3">Portfolio</a>
+            <a href="./html.html" class="text-white-50 me-3">HTML</a>
+            <a href="./Css.html" class="text-white-50 me-3">CSS</a>
+            <a href="./javascript.html" class="text-white-50 me-3">JavaScript</a>
+            <a href="./Bootstrap.html" class="text-white-50">Bootstrap</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // ── Utility ──────────────────────────────────────────────────────────────
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function copyCode(btn) {
+        const pre = btn.parentElement.nextElementSibling;
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+            const old = btn.innerText;
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = old, 1500);
+        });
+    }
+
+    // ── API Lifecycle Simulation ──────────────────────────────────────────────
+    document.getElementById('apiSimulateBtn').addEventListener('click', async function () {
+        const log = document.getElementById('apiLog');
+        const resp = document.getElementById('apiResponse');
+        resp.style.display = 'none';
+        log.textContent = '📡 Frontend: Sending GET /api/products...';
+        await delay(600);
+        log.textContent += '\n⚙️  Backend: Received request. Validating auth token...';
+        await delay(500);
+        log.textContent += '\n🗄️  Database: Executing → SELECT * FROM products';
+        await delay(700);
+        log.textContent += '\n🗄️  Database: Found 3 records. Returning rows.';
+        await delay(500);
+        log.textContent += '\n⚙️  Backend: Formatting JSON response (200 OK).';
+        await delay(400);
+        log.textContent += '\n🖥️  Frontend: Response received. Rendering product list.';
+        resp.style.display = 'block';
+        resp.innerHTML = `<strong>✅ API Response (mock JSON):</strong><br><pre style="margin:0;font-size:0.82rem;">[
+  { "id": 1, "name": "Full Stack Course",    "price": 49 },
+  { "id": 2, "name": "JavaScript Mastery",  "price": 39 },
+  { "id": 3, "name": "Bootstrap Pro Guide", "price": 29 }
+]</pre>`;
+    });
+
+    // ── JWT Simulation ─────────────────────────────────────────────────────────
+    document.getElementById('jwtBtn').addEventListener('click', async function () {
+        const email = document.getElementById('authEmail').value.trim();
+        const pwd   = document.getElementById('authPassword').value;
+        const log   = document.getElementById('jwtLog');
+        log.textContent = '🔐 Sending credentials to backend...';
+        await delay(600);
+        log.textContent += '\n⚙️  Backend: Looking up user in database...';
+        await delay(500);
+        if (email === 'demo@example.com' && pwd === '123456') {
+            log.textContent += '\n🗄️  Database: User found. Verifying bcrypt hash...';
+            await delay(500);
+            log.textContent += '\n✅ Backend: Password match! Generating JWT...';
+            await delay(400);
+            log.textContent += '\n🔑 Token issued: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+            log.textContent += '\n📦 Frontend: Token stored in localStorage (mock).';
+        } else {
+            log.textContent += '\n❌ Backend: 401 Unauthorized — invalid credentials.';
+            log.textContent += '\n💡 Hint: use demo@example.com / 123456';
+        }
+    });
+
+    // ── Live Login Simulation ──────────────────────────────────────────────────
+    document.getElementById('loginBtn').addEventListener('click', async function () {
+        const email = document.getElementById('demoEmail').value.trim();
+        const pwd   = document.getElementById('demoPassword').value;
+        const msg   = document.getElementById('liveMessage');
+        const log   = document.getElementById('loginSimLog');
+
+        if (!email.includes('@')) {
+            msg.innerHTML = '<div class="alert alert-danger">❌ Invalid email format.</div>';
+            log.textContent = '❌ Validation failed: invalid email.';
+            return;
+        }
+        if (pwd.length < 6) {
+            msg.innerHTML = '<div class="alert alert-danger">❌ Password must be at least 6 characters.</div>';
+            log.textContent = '❌ Validation failed: password too short.';
+            return;
+        }
+
+        msg.innerHTML = '<div class="alert alert-info">🔄 Sending to backend...</div>';
+        log.textContent = '📡 Frontend → POST /api/login';
+        await delay(600);
+        log.textContent += '\n⚙️  Backend: Verifying credentials...';
+        await delay(500);
+
+        if (email === 'demo@example.com' && pwd === '123456') {
+            log.textContent += '\n🗄️  Database: User found. Password hash matched.';
+            await delay(500);
+            log.textContent += '\n✅ Backend: JWT issued. 200 OK.';
+            msg.innerHTML = '<div class="alert alert-success">✅ Login successful! Redirecting to dashboard (mock).</div>';
+        } else {
+            log.textContent += '\n🗄️  Database: User not found or password mismatch.';
+            await delay(500);
+            log.textContent += '\n❌ Backend: 401 Unauthorized.';
+            msg.innerHTML = '<div class="alert alert-danger">❌ Invalid credentials. Try demo@example.com / 123456</div>';
+        }
+        log.textContent += '\n🏁 End of simulation.';
+    });
+
+    // ── Full Stack Journey Simulator ───────────────────────────────────────────
+    document.getElementById('fullStackJourneyBtn').addEventListener('click', async function () {
+        const log    = document.getElementById('journeyLog');
+        const result = document.getElementById('journeyResult');
+        result.style.display = 'none';
+        log.textContent = "🌐 1. Browser: User clicks 'Dashboard'. Sending → GET /api/user/profile";
+        await delay(700);
+        log.textContent += "\n⚙️  2. Backend: Request received. Checking Authorization header...";
+        await delay(600);
+        log.textContent += "\n🔐 3. Backend: JWT valid. User ID = 42. Querying database...";
+        await delay(800);
+        log.textContent += "\n🗄️  4. Database: SELECT * FROM users WHERE id = 42 → 1 row found.";
+        await delay(600);
+        log.textContent += "\n⚙️  5. Backend: Building JSON response (user + orders).";
+        await delay(500);
+        log.textContent += "\n🖥️  6. Frontend: Response received. Updating DOM with user data.";
+        await delay(400);
+        log.textContent += "\n✅ Complete! Total round-trip time: ~280ms";
+        result.style.display = 'block';
+        result.innerHTML = `<strong>✅ Simulation Complete!</strong><br>
+Response: <code>{ "user": { "name": "Rojla Manandhar", "email": "rojla@example.com" }, "orders": 5 }</code><br><br>
+✔ Frontend → Backend API → Database → JSON response → UI update <strong>successful</strong>.`;
+    });
+
+    // ── Quiz ───────────────────────────────────────────────────────────────────
+    const quizQuestions = [
+        { text: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language"], correct: 0, section: "HTML" },
+        { text: "Which CSS property changes the background colour?", options: ["color", "background-color", "bgcolor"], correct: 1, section: "CSS" },
+        { text: "What Bootstrap class creates a responsive container?", options: [".container-fluid", ".row", ".container"], correct: 2, section: "Bootstrap" },
+        { text: "Which JavaScript method adds an element to the end of an array?", options: ["push()", "pop()", "shift()"], correct: 0, section: "JavaScript" },
+        { text: "What is the primary role of a backend server?", options: ["Handle database & business logic", "Style the webpage", "Create animations"], correct: 0, section: "Full Stack" },
+        { text: "Which HTTP method is used to CREATE a new resource?", options: ["GET", "DELETE", "POST"], correct: 2, section: "Full Stack" },
+        { text: "What does JWT stand for?", options: ["Java Web Tool", "JSON Web Token", "JavaScript Write Type"], correct: 1, section: "Full Stack" },
+        { text: "Which Bootstrap component creates a collapsible sidebar?", options: ["Modal", "Offcanvas", "Carousel"], correct: 1, section: "Bootstrap" },
+        { text: "What does `localStorage` do in JavaScript?", options: ["Stores data persistently in browser", "Stores data on server", "Deletes cookies"], correct: 0, section: "JavaScript" },
+        { text: "Which database is a NoSQL document store?", options: ["MySQL", "PostgreSQL", "MongoDB"], correct: 2, section: "Full Stack" }
+    ];
+
+    let userSelections = new Array(quizQuestions.length).fill(null);
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        let html = '';
+        quizQuestions.forEach((q, idx) => {
+            html += `<div class="quiz-question">
+                        <strong><span class="question-number">${idx + 1}.</span> [${q.section}] ${q.text}</strong><br>`;
+            q.options.forEach((opt, optIdx) => {
+                html += `<label class="quiz-option d-block">
+                            <input type="radio" name="q${idx}" value="${optIdx}"
+                                   ${userSelections[idx] === optIdx ? 'checked' : ''}
+                                   onclick="setAnswer(${idx}, ${optIdx})"> ${opt}
+                         </label>`;
+            });
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    window.setAnswer = function (qIdx, optIdx) { userSelections[qIdx] = optIdx; };
+
+    document.getElementById('submitQuiz').addEventListener('click', function () {
+        const unanswered = userSelections.map((s, i) => s === null ? i + 1 : null).filter(Boolean);
+        if (unanswered.length) {
+            alert(`⚠️ Please answer all questions. Unanswered: Q${unanswered.join(', Q')}`);
+            return;
+        }
+        const score = userSelections.reduce((acc, sel, i) => acc + (sel === quizQuestions[i].correct ? 1 : 0), 0);
+        const pct   = Math.round((score / quizQuestions.length) * 100);
+        const fb    = pct >= 90 ? '🌟 Excellent! You\'re a Full Stack expert!'
+                    : pct >= 70 ? '👍 Great job! Solid understanding.'
+                    : pct >= 50 ? '📚 Good effort! Review the chapters and retry.'
+                    :             '💪 Keep learning! Go through the demos again.';
+
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `<strong>📊 Your Score: ${score} / ${quizQuestions.length} (${pct}%)</strong><br>${fb}<br>
+            <button id="showAnswersBtn" class="btn btn-sm btn-info mt-2">🔍 Show Correct Answers</button>`;
+
+        document.getElementById('showAnswersBtn').addEventListener('click', function () {
+            let html = '<div class="mt-3"><strong>✅ Correct Answers:</strong><ul class="mt-2">';
+            quizQuestions.forEach((q, i) => {
+                const yours   = userSelections[i] !== null ? q.options[userSelections[i]] : 'Not answered';
+                const correct = q.options[q.correct];
+                const ok      = userSelections[i] === q.correct;
+                html += `<li class="mb-2"><strong>${i+1}. ${q.text}</strong><br>
+                         ✔️ Correct: ${correct}<br>
+                         📌 Yours: ${yours} ${ok ? '✅' : '❌'}</li>`;
+            });
+            html += '</ul></div>';
+            if (!document.getElementById('answersBlock')) {
+                const div = document.createElement('div');
+                div.id = 'answersBlock';
+                div.innerHTML = html;
+                resultDiv.appendChild(div);
+            } else {
+                document.getElementById('answersBlock').innerHTML = html;
+            }
+        });
+    });
+
+    document.getElementById('resetQuiz').addEventListener('click', function () {
+        userSelections.fill(null);
+        renderQuiz();
+        const r = document.getElementById('quizResult');
+        r.style.display = 'none';
+        r.innerHTML = '';
+    });
+
+    renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CSS Master Encyclopedia | Inline · Internal · External · 2D/3D · Animations</title>
+    
+    <!-- Bootstrap 5 CSS (for grid and utilities, but we'll keep custom style) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --code-bg: #1e1e1e;
+            --nav-bg: #0a0f1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light-bg);
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        /* Horizontal spacing: only 10px on sides */
+        .container {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        /* --- Updated Navbar & Hero Colors --- */
+        .navbar {
+            background: rgba(10, 15, 31, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 1rem 0;
+        }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .nav-link { 
+            font-weight: 500; 
+            color: #cbd5e1 !important; 
+            margin: 0 10px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: var(--primary) !important; 
+            text-shadow: 0 0 6px rgba(14,165,233,0.3);
+        }
+
+        /* Premium Hero Section */
+        .hero {
+            background: radial-gradient(circle at 80% 20%, #14283c, #050a14);
+            padding: 80px 0 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #fff, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-tag {
+            background: rgba(14, 165, 233, 0.25);
+            color: #7dd3fc;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Doc Section Cards */
+        .doc-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 10px 15px -3px rgba(0,0,0,0.03);
+        }
+        .chapter-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Windows with Copy */
+        .code-window {
+            background: var(--code-bg);
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .code-header {
+            background: #2d2d2d;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mac-dots span {
+            height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 5px;
+        }
+        pre { 
+            margin: 0; padding: 20px; color: #e2e8f0; 
+            font-family: 'Fira Code', monospace; font-size: 0.85rem; 
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .btn-copy {
+            background: transparent; border: 1px solid #4b5563; color: #94a3b8;
+            font-size: 0.7rem; padding: 2px 12px; border-radius: 6px; transition: 0.3s;
+        }
+        .btn-copy:hover { border-color: var(--primary); color: white; }
+
+        .explanation {
+            background: #eef2ff;
+            border-left: 5px solid var(--primary);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+        .demo-area {
+            background: #f9fafb;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+            position: relative;
+        }
+        .demo-area::after {
+            content: "LIVE PREVIEW";
+            position: absolute;
+            top: -10px; right: 20px;
+            background: #cbd5e1;
+            font-size: 0.65rem; font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .tip {
+            background: #fef9c3;
+            border-left: 5px solid #eab308;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .demo-box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .control-panel {
+            background: #e2e8f0;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        button {
+            background: var(--primary);
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: white;
+            transition: 0.2s;
+        }
+        button:hover { background: var(--primary-dark); transform: scale(1.02);}
+        input[type="range"] { width: 140px; margin: 0 5px; }
+        .scene3d {
+            perspective: 800px;
+            display: inline-block;
+        }
+        .card3d {
+            width: 180px;
+            height: 180px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+            border-radius: 1rem;
+        }
+        .card3d-front, .card3d-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            font-weight: bold;
+        }
+        .card3d-front { background: linear-gradient(135deg, var(--primary), #7c3aed); color: white; }
+        .card3d-back { background: #f59e0b; transform: rotateY(180deg); color: #0f172a; }
+        @keyframes bounce {
+            0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);}
+        }
+        @keyframes spin {
+            from{transform:rotate(0deg);} to{transform:rotate(360deg);}
+        }
+        .animate-bounce { animation: bounce 1s infinite; }
+        .animate-spin { animation: spin 2s infinite linear; }
+        
+        /* Quiz styling */
+        .quiz-container {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 2px solid #e2e8f0;
+        }
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 12px;
+        }
+        .quiz-option {
+            margin-left: 1rem;
+            display: block;
+            cursor: pointer;
+        }
+        
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 2rem;
+            border-radius: 2rem 2rem 0 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .doc-section { padding: 1.2rem; }
+            .demo-box { width: 120px; height: 120px; }
+            .card3d { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar identical to HTML guide -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand text-white" href="./index.html"><i class="fas fa-code text-info me-2"></i>Rojla.dev</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fas fa-home me-1"></i>Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="./html.html"><i class="fab fa-html5 me-1"></i>HTML</a></li>
+                <li class="nav-item"><a class="nav-link active" href="./Css.html"><i class="fab fa-css3-alt me-1"></i>CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="./javascript.html"><i class="fab fa-js me-1"></i>JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="./Bootstrap.html"><i class="fab fa-bootstrap me-1"></i>Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="./fullstack.html"><i class="fas fa-cubes me-1"></i>Full Stack</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero section with CSS theme -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="hero-tag">Master CSS – From Zero to Hero</span>
+                <h1 class="hero-title">Style the Web<br>with CSS3.</h1>
+                <p class="lead text-white-50 mt-3">Complete guide: inline, internal, external, selectors, box model, specificity, flexbox, grid, 2D/3D transforms, keyframe animations, filters, responsive design, and best practices. Every concept includes live demos + ready‑to‑copy code.</p>
+                
+            </div>
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="code-window mb-0">
+                    <div class="code-header">
+                        <div class="mac-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
+                        <small class="text-muted">style.css</small>
+                    </div>
+                    <pre><code><span style="color:#7dd3fc">.hero</span> {
+  <span style="color:#fbbf24">background</span>: <span style="color:#34d399">linear-gradient(135deg, #0f172a, #0ea5e9)</span>;
+  <span style="color:#fbbf24">padding</span>: <span style="color:#34d399">4rem 2rem</span>;
+  <span style="color:#fbbf24">border-radius</span>: <span style="color:#34d399">24px</span>;
+}
+<span style="color:#7dd3fc">.btn</span>:hover {
+  <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">scale(1.05)</span>;
+  <span style="color:#fbbf24">transition</span>: <span style="color:#34d399">0.3s</span>;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container mt-4">
+    <!-- INTRODUCTION SECTION -->
+    <section id="intro" class="doc-section">
+        <span class="chapter-badge">Chapter 01</span>
+        <h2 class="fw-bold">What is CSS?</h2>
+        <p>CSS (Cascading Style Sheets) is the presentation layer of the web. It controls colours, fonts, spacing, layout, animations, and even 3D effects. Without CSS, the web would be plain text on a white background. The word "Cascading" refers to the priority system that determines which style wins when multiple rules target the same element.</p>
+        <div class="explanation">
+            💡 <strong>Why learn CSS deeply?</strong> It’s the only way to build beautiful, responsive, and professional websites. Combined with HTML and JavaScript, it's the foundation of front‑end development.
+        </div>
+        <div class="demo-area">
+            <div style="background:linear-gradient(135deg, #667eea, #764ba2); color:white; padding:1.5rem; border-radius:1rem; transition:0.3s" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                Hover me → CSS transforms & gradients in action!
+            </div>
+        </div>
+        <div class="code-window">
+            <div class="code-header"><div class="mac-dots"><span></span><span></span><span></span></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+            <pre><code><span style="color:#7dd3fc">/* CSS syntax */</span>
+<span style="color:#7dd3fc">selector</span> {
+  <span style="color:#fbbf24">property</span>: <span style="color:#34d399">value</span>;
+}
+<span style="color:#7dd3fc">p</span> {
+  <span style="color:#fbbf24">color</span>: <span style="color:#34d399">navy</span>;
+  <span style="color:#fbbf24">font-size</span>: <span style="color:#34d399">18px</span>;
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- THREE WAYS: INLINE, INTERNAL, EXTERNAL -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 02</span>
+        <h2>Three Ways to Add CSS</h2>
+        <div class="explanation">You can style HTML using <strong>inline</strong> (style attribute), <strong>internal</strong> (&lt;style&gt; tag), or <strong>external</strong> (separate .css file). External is the professional standard.</div>
+        
+        <h3 class="mt-3">🔹 Inline CSS</h3>
+        <div class="demo-area">
+            <p style="color: #0ea5e9; font-weight: bold; background:#e0f2fe; padding:0.5rem;">This paragraph uses inline CSS (style attribute).</p>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="t-tag">&lt;p</span> <span class="t-attr">style</span>=<span class="t-val">"color: blue; font-weight: bold;"</span><span class="t-tag">&gt;</span>Text<span class="t-tag">&lt;/p&gt;</span></code></pre></div>
+        
+        <h3 class="mt-3">🔹 Internal CSS</h3>
+        <div class="demo-area">
+            <style>.internal-example { color: #10b981; font-weight: 600; }</style>
+            <p class="internal-example">Styled via internal &lt;style&gt; tag.</p>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="t-tag">&lt;style&gt;</span>
+  .internal-example { color: green; }
+<span class="t-tag">&lt;/style&gt;</span></code></pre></div>
+        
+        <h3>🔹 External CSS (Best Practice)</h3>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="t-tag">&lt;link</span> <span class="t-attr">rel</span>=<span class="t-val">"stylesheet"</span> <span class="t-attr">href</span>=<span class="t-val">"styles.css"</span><span class="t-tag">&gt;</span></code></pre></div>
+        <div class="tip">✅ External CSS: separate file, cacheable, reusable across many pages → professional workflow.</div>
+    </section>
+
+    <!-- BOX MODEL & SELECTORS -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 03</span>
+        <h2>Selectors & Box Model</h2>
+        <div class="explanation">
+            <strong>Selectors</strong> target HTML elements: element (p), class (.card), ID (#header).<br>
+            <strong>Box Model</strong>: margin (outside), border, padding (inside), content. Always set <code>box-sizing: border-box;</code>.
+        </div>
+        <div class="demo-area">
+            <div style="background:#e2e8f0; padding:1rem;">
+                <div style="background:white; margin:20px; border:3px solid #2563eb; padding:20px;">Content area – margin, border, padding visible.</div>
+            </div>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span style="color:#7dd3fc">*</span> { <span style="color:#fbbf24">box-sizing</span>: <span style="color:#34d399">border-box</span>; }
+<span style="color:#7dd3fc">.card</span> {
+  <span style="color:#fbbf24">margin</span>: <span style="color:#34d399">20px</span>;
+  <span style="color:#fbbf24">border</span>: <span style="color:#34d399">3px solid blue</span>;
+  <span style="color:#fbbf24">padding</span>: <span style="color:#34d399">20px</span>;
+}</code></pre></div>
+    </section>
+
+    <!-- SPECIFICITY / CASCADE -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 04</span>
+        <h2>Specificity & Cascade</h2>
+        <div class="explanation">The browser decides which CSS rule wins by specificity score: inline (1000) > ID (100) > class (10) > element (1). Later rules also override if equal. Never abuse <code>!important</code>.</div>
+        <div class="demo-area" id="specDemoArea">
+            <p id="specPara" style="color: var(--primary);">Click button to see specificity overrides.</p>
+            <button id="specBtn">Change priority</button>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span style="color:#7dd3fc">#id</span> { <span style="color:#fbbf24">color</span>: <span style="color:#34d399">red</span>; }   <span style="color:#64748b">/* specificity 100 */</span>
+<span style="color:#7dd3fc">.class</span> { <span style="color:#fbbf24">color</span>: <span style="color:#34d399">blue</span>; }  <span style="color:#64748b">/* specificity 10 */</span></code></pre></div>
+    </section>
+
+    <!-- 2D TRANSFORMS interactive (FIXED) -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 05</span>
+        <h2>2D Transforms (rotate, scale, translate, skew)</h2>
+        <div class="explanation">
+            <strong>2D transforms</strong> allow you to move, rotate, scale, and skew elements. They are GPU‑accelerated and perfect for interactive UIs. Properties: <code>transform: rotate(deg) scale() translate(x, y) skew(xdeg, ydeg);</code> <br>
+            Use them on <code>:hover</code> or with JavaScript for dynamic effects. The interactive panel below lets you combine all transforms in real time.
+        </div>
+        <div class="control-panel">
+            <div class="demo-box" id="comboTransform" style="margin:0 auto 15px auto; transition: none;">2D Playground</div>
+            <div>
+                <label>Rotate: <input type="range" id="rot2d" min="-180" max="180" value="0" step="1"><span id="rot2dVal">0°</span></label>
+                <label>Scale: <input type="range" id="scale2d" min="0.5" max="2" step="0.01" value="1"><span id="scale2dVal">1.00</span></label>
+                <label>Translate X: <input type="range" id="tx2d" min="-80" max="80" value="0"><span id="tx2dVal">0px</span></label>
+                <label>Translate Y: <input type="range" id="ty2d" min="-80" max="80" value="0"><span id="ty2dVal">0px</span></label>
+                <label>Skew X: <input type="range" id="skewX2d" min="-45" max="45" value="0"><span id="skewXVal">0deg</span></label>
+                <button id="reset2dBtn">Reset</button>
+            </div>
+        </div>
+        <div class="demo-area">
+            <div class="flex-row">
+                <div class="demo-box" id="rotateDemo" style="background:#0ea5e9;">Hover → Rotate</div>
+                <div class="demo-box" id="scaleDemo" style="background:#10b981;">Hover → Scale</div>
+                <div class="demo-box" id="translateDemo" style="background:#f59e0b;">Hover → Move</div>
+                <div class="demo-box" id="skewDemo" style="background:#ef4444;">Hover → Skew</div>
+            </div>
+        </div>
+        <div class="code-window">
+            <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+            <pre><code><span style="color:#7dd3fc">/* Basic 2D transforms */</span>
+<span style="color:#7dd3fc">.rotate:hover</span> { <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">rotate(15deg)</span>; }
+<span style="color:#7dd3fc">.scale:hover</span> { <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">scale(1.2)</span>; }
+<span style="color:#7dd3fc">.translate:hover</span> { <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">translate(20px, 20px)</span>; }
+<span style="color:#7dd3fc">.skew:hover</span> { <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">skew(10deg, 5deg)</span>; }
+
+<span style="color:#7dd3fc">/* Combined transforms (order matters!) */</span>
+<span style="color:#7dd3fc">.combined</span> {
+  <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">rotate(30deg) scale(1.5) translate(20px, 20px) skew(5deg)</span>;
+}</code></pre>
+        </div>
+        <div class="tip">✨ <strong>Order matters!</strong> Transform functions are applied left to right. For example, <code>translate(50px) rotate(45deg)</code> is different from <code>rotate(45deg) translate(50px)</code>.</div>
+    </section>
+
+    <!-- 3D TRANSFORMS (FIXED) -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 06</span>
+        <h2>3D Transforms & Perspective</h2>
+        <div class="explanation">
+            <strong>3D transforms</strong> add depth by rotating elements around X, Y, or Z axes. You need <code>perspective</code> on the parent container to create the 3D effect. 
+            <code>transform-style: preserve-3d</code> allows children to be positioned in 3D space. <br>
+            Use <code>rotateX()</code> (tilt forward/back), <code>rotateY()</code> (turn left/right), and <code>rotateZ()</code> (spin). 
+            The interactive sliders below let you control the 3D card in real time.
+        </div>
+        <div class="control-panel">
+            <div style="perspective:800px; display:inline-block; margin-bottom:1rem;" id="scene3dContainer">
+                <div id="card3dObj" class="card3d" style="transform: rotateX(20deg) rotateY(30deg); transition: transform 0.1s ease;">
+                    <div class="card3d-front">3D Card</div>
+                    <div class="card3d-back">Back side</div>
+                </div>
+            </div>
+            <div>
+                <label>rotateX: <input type="range" id="rotX3d" min="-180" max="180" value="20" step="1"><span id="rotXval">20°</span></label>
+                <label>rotateY: <input type="range" id="rotY3d" min="-180" max="180" value="30" step="1"><span id="rotYval">30°</span></label>
+                <label>rotateZ: <input type="range" id="rotZ3d" min="-180" max="180" value="0" step="1"><span id="rotZval">0°</span></label>
+                <label>Perspective: <input type="range" id="persp3d" min="200" max="1200" value="800" step="10"><span id="perspVal">800px</span></label>
+                <button id="reset3dBtn">Reset to 20°/30°</button>
+                <button id="zero3dBtn">Zero rotations</button>
+            </div>
+        </div>
+        <div class="demo-area">
+            <h5>✨ 3D Card Flip (hover me)</h5>
+            <div style="perspective:600px; display:inline-block;">
+                <div class="card3d" style="transition: transform 0.6s;" onmouseover="this.style.transform='rotateY(180deg)'" onmouseout="this.style.transform='rotateY(0deg)'">
+                    <div class="card3d-front">Hover to flip</div>
+                    <div class="card3d-back">🎉 3D Flip!</div>
+                </div>
+            </div>
+        </div>
+        <div class="code-window">
+            <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+            <pre><code><span style="color:#7dd3fc">/* 3D container */</span>
+<span style="color:#7dd3fc">.scene</span> {
+  <span style="color:#fbbf24">perspective</span>: <span style="color:#34d399">800px</span>;
+}
+<span style="color:#7dd3fc">.card</span> {
+  <span style="color:#fbbf24">width</span>: <span style="color:#34d399">200px</span>;
+  <span style="color:#fbbf24">height</span>: <span style="color:#34d399">200px</span>;
+  <span style="color:#fbbf24">transform-style</span>: <span style="color:#34d399">preserve-3d</span>;
+  <span style="color:#fbbf24">transition</span>: <span style="color:#34d399">transform 0.6s</span>;
+}
+<span style="color:#7dd3fc">.card:hover</span> {
+  <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">rotateY(180deg)</span>;
+}
+<span style="color:#7dd3fc">.card-front, .card-back</span> {
+  <span style="color:#fbbf24">position</span>: <span style="color:#34d399">absolute</span>;
+  <span style="color:#fbbf24">backface-visibility</span>: <span style="color:#34d399">hidden</span>;
+}
+<span style="color:#7dd3fc">.card-back</span> {
+  <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">rotateY(180deg)</span>;
+}</code></pre>
+        </div>
+        <div class="tip">🎯 <strong>Perspective</strong> defines how strong the 3D effect is (lower value = more dramatic). <code>transform-style: preserve-3d</code> is required for nested 3D elements.</div>
+    </section>
+
+    <!-- FILTERS & ANIMATIONS -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 07</span>
+        <h2>Filters & Keyframe Animations</h2>
+        <div class="explanation">
+            <strong>Filters</strong> (blur, grayscale, sepia, brightness, contrast, hue-rotate) apply visual effects similar to Photoshop. <br>
+            <strong>Keyframe animations</strong> let you create complex, repeating movements using <code>@keyframes</code>.
+        </div>
+        <div class="flex-row">
+            <img src="https://picsum.photos/id/20/100/100" style="filter: blur(2px); border-radius:12px;">
+            <img src="https://picsum.photos/id/20/100/100" style="filter: grayscale(1); border-radius:12px;">
+            <img src="https://picsum.photos/id/20/100/100" style="filter: sepia(0.8); border-radius:12px;">
+            <img src="https://picsum.photos/id/20/100/100" style="filter: brightness(1.5); border-radius:12px;">
+        </div>
+        <div class="flex-row mt-3">
+            <div class="demo-box animate-bounce" style="background: #0ea5e9;">Bounce</div>
+            <div class="demo-box animate-spin" style="background: #10b981;">Spin</div>
+        </div>
+        <div class="code-window">
+            <div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div>
+            <pre><code><span style="color:#7dd3fc">/* Filters */</span>
+img {
+  <span style="color:#fbbf24">filter</span>: <span style="color:#34d399">blur(2px) grayscale(50%) sepia(20%) brightness(1.2)</span>;
+}
+
+<span style="color:#7dd3fc">/* Keyframe animation */</span>
+<span style="color:#7dd3fc">@keyframes bounce</span> {
+  0%, 100% { <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">translateY(0)</span>; }
+  50% { <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">translateY(-20px)</span>; }
+}
+<span style="color:#7dd3fc">.bounce</span> {
+  <span style="color:#fbbf24">animation</span>: <span style="color:#34d399">bounce 1s infinite ease</span>;
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- FLEXBOX & GRID -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 08</span>
+        <h2>Responsive Layout: Flexbox & CSS Grid</h2>
+        <div class="demo-area">
+            <h5>Flexbox (row, centered)</h5>
+            <div style="display:flex; gap:1rem; justify-content:center; background:#e2e8f0; padding:1rem; border-radius:1rem;">
+                <div style="background:#0ea5e9; padding:0.5rem 1rem; border-radius:2rem;">Item 1</div>
+                <div style="background:#10b981; padding:0.5rem 1rem; border-radius:2rem;">Item 2</div>
+                <div style="background:#f59e0b; padding:0.5rem 1rem; border-radius:2rem;">Item 3</div>
+            </div>
+            <h5 class="mt-3">CSS Grid (3 columns, responsive)</h5>
+            <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:0.8rem; background:#e2e8f0; padding:1rem; border-radius:1rem;">
+                <div style="background:#8b5cf6; padding:1rem; border-radius:0.8rem;">Grid 1</div>
+                <div style="background:#ec489a; padding:1rem; border-radius:0.8rem;">Grid 2</div>
+                <div style="background:#06b6d4; padding:1rem; border-radius:0.8rem;">Grid 3</div>
+            </div>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span style="color:#7dd3fc">.flex-container</span> { <span style="color:#fbbf24">display</span>: <span style="color:#34d399">flex</span>; <span style="color:#fbbf24">gap</span>: <span style="color:#34d399">1rem</span>; <span style="color:#fbbf24">justify-content</span>: <span style="color:#34d399">center</span>; }
+<span style="color:#7dd3fc">.grid-container</span> { <span style="color:#fbbf24">display</span>: <span style="color:#34d399">grid</span>; <span style="color:#fbbf24">grid-template-columns</span>: <span style="color:#34d399">repeat(3, 1fr)</span>; }</code></pre></div>
+    </section>
+
+    <!-- RESPONSIVE DESIGN with media query demo -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 09</span>
+        <h2>Responsive Design & Media Queries</h2>
+        <div class="explanation">
+            <strong>Media queries</strong> apply CSS only when certain conditions are met (e.g., screen width). Mobile‑first means write default styles for small screens, then use <code>min-width</code> for larger devices.
+        </div>
+        <div class="demo-area">
+            <div id="responsiveBox" style="background: var(--primary); padding:1rem; color:white; border-radius:12px; text-align:center;">Resize browser → my background changes! (blue: <600px, green: 600-1023px, purple: ≥1024px)</div>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span style="color:#7dd3fc">/* Mobile first: default for small screens */</span>
+<span style="color:#7dd3fc">.box</span> { <span style="color:#fbbf24">background</span>: <span style="color:#34d399">blue</span>; }
+<span style="color:#7dd3fc">@media (min-width: 600px)</span> {
+  <span style="color:#7dd3fc">.box</span> { <span style="color:#fbbf24">background</span>: <span style="color:#34d399">green</span>; }
+}
+<span style="color:#7dd3fc">@media (min-width: 1024px)</span> {
+  <span style="color:#7dd3fc">.box</span> { <span style="color:#fbbf24">background</span>: <span style="color:#34d399">purple</span>; }
+}</code></pre></div>
+    </section>
+
+    <!-- CSS VARIABLES & PSEUDO CLASSES -->
+    <section class="doc-section">
+        <span class="chapter-badge">Chapter 10</span>
+        <h2>CSS Variables & Pseudo-classes</h2>
+        <div class="explanation">
+            <strong>CSS Variables</strong> (custom properties) store values for reuse. <strong>Pseudo-classes</strong> like <code>:hover</code>, <code>:first-child</code>, <code>:nth-child()</code> style elements based on state or position.
+        </div>
+        <div class="demo-area">
+            <button style="--btn-bg: #0ea5e9; background: var(--btn-bg); padding:0.5rem 1.5rem; border:none; border-radius:40px;">Hover me (scale & shadow)</button>
+            <ul class="mt-3" style="list-style:none">
+                <li style="color:#10b981;">✅ First child (green)</li>
+                <li>🔹 Second child</li>
+                <li>🔹 Third child</li>
+            </ul>
+        </div>
+        <div class="code-window"><div class="code-header"><div class="mac-dots"></div><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span style="color:#7dd3fc">:root</span> { <span style="color:#fbbf24">--primary</span>: <span style="color:#34d399">#0ea5e9</span>; }
+<span style="color:#7dd3fc">button</span> {
+  <span style="color:#fbbf24">background</span>: <span style="color:#34d399">var(--primary)</span>;
+}
+<span style="color:#7dd3fc">button:hover</span> {
+  <span style="color:#fbbf24">transform</span>: <span style="color:#34d399">scale(1.05)</span>;
+}
+<span style="color:#7dd3fc">li:first-child</span> { <span style="color:#fbbf24">color</span>: <span style="color:#34d399">green</span>; }</code></pre></div>
+    </section>
+
+    <!-- BEST PRACTICES -->
+    <section id="best-practices" class="doc-section">
+        <span class="chapter-badge">Chapter 11</span>
+        <h2>CSS Best Practices</h2>
+        <ul>
+            <li>Use external CSS for real projects.</li>
+            <li>Prefer classes over IDs for styling (lower specificity, more reusable).</li>
+            <li>Animate <code>transform</code> and <code>opacity</code> (GPU accelerated, smoother).</li>
+            <li>Always set <code>box-sizing: border-box;</code> globally.</li>
+            <li>Write mobile‑first media queries.</li>
+            <li>Avoid <code>!important</code> except for utility overrides.</li>
+            <li>Use CSS variables for consistent theming.</li>
+            <li>Test with browser DevTools (F12).</li>
+        </ul>
+        <div class="tip">🔥 Pro tip: Use <code>will-change: transform</code> for elements you plan to animate frequently to improve performance.</div>
+    </section>
+
+    <!-- ========== QUIZ SECTION (5 questions) ========== -->
+    <section id="quizSection" class="doc-section">
+        <span class="chapter-badge">Test Your Knowledge</span>
+        <h2 class="fw-bold">📝 CSS Quiz</h2>
+        <div class="explanation">
+            How well do you remember CSS? Answer these 5 questions covering selectors, box model, specificity, transforms, and responsive design.
+        </div>
+        <div id="quizContainer" class="quiz-container"></div>
+        <div class="mt-3">
+            <button id="submitQuiz" class="btn btn-primary">✅ Submit Answers</button>
+            <button id="resetQuiz" class="btn btn-outline-secondary ms-2">🔄 Reset Quiz</button>
+        </div>
+        <div id="quizResult" class="tip mt-3" style="display:none;"></div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="doc-section text-center">
+        <span class="chapter-badge">Chapter 12</span>
+        <h2 class="fw-bold display-6">You've Mastered CSS! 🚀</h2>
+        <p class="lead">From inline styles to advanced 3D transforms, filters, animations, flex/grid – you now have the power to style anything. Next: combine with JavaScript to build interactive web apps.</p>
+        <a href="/ePortfolio/javascript.html" class="btn btn-primary btn-lg rounded-pill px-5 mt-3">Start JavaScript Journey</a>
+    </section>
+</div>
+
+<footer class="bg-dark text-white-50 py-5 mt-5 text-center">
+    <div class="container">
+        <p class="mb-0">© 2026 Web Guides Documentation | Built for CET138</p>
+        <div class="mt-3">
+            <a href="#" class="text-white-50 me-3">Privacy</a>
+            <a href="#" class="text-white-50">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Copy function
+    function copyCode(btn) {
+        const pre = btn.parentElement.nextElementSibling;
+        const code = pre.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+            const old = btn.innerText;
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = old, 1500);
+        });
+    }
+
+    // ========== 2D TRANSFORM INTERACTIVE ==========
+    const combo = document.getElementById('comboTransform');
+    const rot2d = document.getElementById('rot2d');
+    const scale2d = document.getElementById('scale2d');
+    const tx2d = document.getElementById('tx2d');
+    const ty2d = document.getElementById('ty2d');
+    const skewX = document.getElementById('skewX2d');
+    function update2D() {
+        const rot = rot2d.value;
+        const scale = scale2d.value;
+        const tx = tx2d.value;
+        const ty = ty2d.value;
+        const skew = skewX.value;
+        combo.style.transform = `rotate(${rot}deg) scale(${scale}) translate(${tx}px, ${ty}px) skew(${skew}deg)`;
+        document.getElementById('rot2dVal').innerText = rot + "°";
+        document.getElementById('scale2dVal').innerText = parseFloat(scale).toFixed(2);
+        document.getElementById('tx2dVal').innerText = tx + "px";
+        document.getElementById('ty2dVal').innerText = ty + "px";
+        document.getElementById('skewXVal').innerText = skew + "deg";
+    }
+    rot2d.addEventListener('input', update2D);
+    scale2d.addEventListener('input', update2D);
+    tx2d.addEventListener('input', update2D);
+    ty2d.addEventListener('input', update2D);
+    skewX.addEventListener('input', update2D);
+    document.getElementById('reset2dBtn').addEventListener('click', () => {
+        rot2d.value = 0; scale2d.value = 1; tx2d.value = 0; ty2d.value = 0; skewX.value = 0;
+        update2D();
+    });
+    update2D();
+
+    // Hover demos for 2D transforms
+    document.getElementById('rotateDemo')?.addEventListener('mouseenter', function() { this.style.transform = 'rotate(15deg)'; });
+    document.getElementById('rotateDemo')?.addEventListener('mouseleave', function() { this.style.transform = ''; });
+    document.getElementById('scaleDemo')?.addEventListener('mouseenter', function() { this.style.transform = 'scale(1.2)'; });
+    document.getElementById('scaleDemo')?.addEventListener('mouseleave', function() { this.style.transform = ''; });
+    document.getElementById('translateDemo')?.addEventListener('mouseenter', function() { this.style.transform = 'translate(20px, 20px)'; });
+    document.getElementById('translateDemo')?.addEventListener('mouseleave', function() { this.style.transform = ''; });
+    document.getElementById('skewDemo')?.addEventListener('mouseenter', function() { this.style.transform = 'skew(10deg, 5deg)'; });
+    document.getElementById('skewDemo')?.addEventListener('mouseleave', function() { this.style.transform = ''; });
+
+    // ========== 3D TRANSFORM INTERACTIVE ==========
+    const card3d = document.getElementById('card3dObj');
+    const rotX = document.getElementById('rotX3d');
+    const rotY = document.getElementById('rotY3d');
+    const rotZ = document.getElementById('rotZ3d');
+    const perspSlider = document.getElementById('persp3d');
+    const sceneContainer = document.getElementById('scene3dContainer');
+    function update3D() {
+        card3d.style.transform = `rotateX(${rotX.value}deg) rotateY(${rotY.value}deg) rotateZ(${rotZ.value}deg)`;
+        document.getElementById('rotXval').innerText = rotX.value + "°";
+        document.getElementById('rotYval').innerText = rotY.value + "°";
+        document.getElementById('rotZval').innerText = rotZ.value + "°";
+    }
+    function updatePersp() {
+        sceneContainer.style.perspective = perspSlider.value + "px";
+        document.getElementById('perspVal').innerText = perspSlider.value + "px";
+    }
+    rotX.addEventListener('input', update3D);
+    rotY.addEventListener('input', update3D);
+    rotZ.addEventListener('input', update3D);
+    perspSlider.addEventListener('input', updatePersp);
+    document.getElementById('reset3dBtn').addEventListener('click', () => {
+        rotX.value = 20; rotY.value = 30; rotZ.value = 0; perspSlider.value = 800;
+        update3D(); updatePersp();
+    });
+    document.getElementById('zero3dBtn').addEventListener('click', () => {
+        rotX.value = 0; rotY.value = 0; rotZ.value = 0;
+        update3D();
+    });
+    update3D(); updatePersp();
+
+    // Specificity demo
+    let specCounter = 0;
+    const specPara = document.getElementById('specPara');
+    document.getElementById('specBtn').addEventListener('click', () => {
+        specCounter = (specCounter + 1) % 3;
+        if(specCounter === 0) { specPara.style.cssText = "color: var(--primary);"; }
+        else if(specCounter === 1) { specPara.style.cssText = "color: red;"; }
+        else { specPara.style.cssText = "color: purple;"; }
+    });
+
+    // Responsive media query demo dynamic
+    const styleResponsive = document.createElement('style');
+    styleResponsive.textContent = `@media (max-width: 600px) { #responsiveBox { background: #ef4444 !important; } }
+                                   @media (min-width: 600px) and (max-width: 1023px) { #responsiveBox { background: #10b981 !important; } }
+                                   @media (min-width: 1024px) { #responsiveBox { background: #8b5cf6 !important; } }`;
+    document.head.appendChild(styleResponsive);
+
+    // ========== QUIZ LOGIC (5 questions covering CSS) ==========
+    const quizQuestions = [
+        { text: "Which CSS selector has the highest specificity?", options: ["element (p)", "class (.example)", "ID (#example)", "universal (*)"], correct: 2 },
+        { text: "What does `box-sizing: border-box;` do?", options: ["Includes padding and border in element's total width", "Adds extra space outside the element", "Makes the element invisible", "Removes the border"], correct: 0 },
+        { text: "Which CSS property creates a 2D rotation?", options: ["transform: rotate()", "transition: rotate()", "animation: rotate()", "rotate: 45deg"], correct: 0 },
+        { text: "What is the correct way to apply a media query for screens wider than 768px?", options: ["@media (max-width: 768px)", "@media (min-width: 768px)", "@media screen < 768px", "@media width > 768px"], correct: 1 },
+        { text: "Which display value creates a flexible box layout?", options: ["display: block", "display: inline", "display: flex", "display: grid"], correct: 2 }
+    ];
+
+    let userSelections = new Array(quizQuestions.length).fill(null);
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        if (!container) return;
+        let html = '';
+        quizQuestions.forEach((q, idx) => {
+            html += `<div class="quiz-question">
+                        <strong><span class="question-number">${idx + 1}.</span> ${q.text}</strong><br>`;
+            q.options.forEach((opt, optIdx) => {
+                const isChecked = (userSelections[idx] === optIdx);
+                html += `<label class="quiz-option d-block">
+                            <input type="radio" name="q${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''} 
+                                   onclick="setAnswer(${idx}, ${optIdx})"> ${opt}
+                         </label>`;
+            });
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    window.setAnswer = function(qIndex, optIndex) {
+        userSelections[qIndex] = optIndex;
+    };
+
+    function calculateScore() {
+        let score = 0;
+        for (let i = 0; i < quizQuestions.length; i++) {
+            if (userSelections[i] === quizQuestions[i].correct) score++;
+        }
+        return score;
+    }
+
+    function checkAllQuestionsAnswered() {
+        const unanswered = [];
+        for (let i = 0; i < userSelections.length; i++) {
+            if (userSelections[i] === null) unanswered.push(i + 1);
+        }
+        return unanswered;
+    }
+
+    function showResults() {
+        const unanswered = checkAllQuestionsAnswered();
+        if (unanswered.length > 0) {
+            alert(`⚠️ Please answer all questions before submitting. Unanswered: ${unanswered.join(', ')}`);
+            return;
+        }
+
+        const score = calculateScore();
+        const total = quizQuestions.length;
+        const percentage = Math.round((score / total) * 100);
+        let feedback = '';
+        if (percentage >= 80) feedback = '🌟 Excellent! You\'ve mastered CSS fundamentals!';
+        else if (percentage >= 60) feedback = '👍 Good job! Review the sections on selectors and transforms.';
+        else feedback = '📚 Keep learning! Revisit the demos and try again.';
+
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+            <strong>📊 Your Score: ${score} / ${total} (${percentage}%)</strong><br>
+            ${feedback}<br>
+            <button id="showAnswersBtn" class="btn btn-sm btn-info mt-2">🔍 Show Correct Answers</button>
+        `;
+
+        const showBtn = document.getElementById('showAnswersBtn');
+        if (showBtn) {
+            showBtn.onclick = () => showCorrectAnswers();
+        }
+    }
+
+    function showCorrectAnswers() {
+        let answersHtml = '<div class="mt-3"><strong>✅ Correct Answers:</strong><ul>';
+        for (let i = 0; i < quizQuestions.length; i++) {
+            const q = quizQuestions[i];
+            const userAnswerText = (userSelections[i] !== null) ? q.options[userSelections[i]] : 'Not answered';
+            const isUserCorrect = (userSelections[i] === q.correct);
+            const correctText = q.options[q.correct];
+            answersHtml += `<li><strong>${i+1}. ${q.text}</strong><br>
+                            ✔️ Correct answer: ${correctText}<br>
+                            📌 Your answer: ${userAnswerText} ${isUserCorrect ? '✅' : '❌'}</li>`;
+        }
+        answersHtml += '</ul></div>';
+        
+        const resultDiv = document.getElementById('quizResult');
+        if (!document.getElementById('existingAnswersSection')) {
+            const answersSection = document.createElement('div');
+            answersSection.id = 'existingAnswersSection';
+            answersSection.innerHTML = answersHtml;
+            resultDiv.appendChild(answersSection);
+        } else {
+            document.getElementById('existingAnswersSection').innerHTML = answersHtml;
+        }
+    }
+
+    function resetQuiz() {
+        userSelections.fill(null);
+        renderQuiz();
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'none';
+        resultDiv.innerHTML = '';
+        const existingSection = document.getElementById('existingAnswersSection');
+        if (existingSection) existingSection.remove();
+    }
+
+    document.getElementById('submitQuiz')?.addEventListener('click', showResults);
+    document.getElementById('resetQuiz')?.addEventListener('click', resetQuiz);
+    renderQuiz();
+</script>
+</body>
+</html>
